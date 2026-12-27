@@ -1,0 +1,342 @@
+<!doctype html><html lang="zh-Hant"><head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcfbf5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Seoul Days"><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><link rel="icon" href="./icon.png">
+<title>Seoul Days · 首爾旅行手帳</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{--green:#416843;--bold:#28492c;--muted:#6d7767;--pale:#eaf0df;--paper:#fcfbf5;--line:#e5e7dc;--ink:#273424;--safe:env(safe-area-inset-bottom,0px);background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overscroll-behavior-x:none}
+body,h1,h2,h3,p,button{margin:0}button,a,input,select{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;padding:0;background:none;font-weight:600}button:active,.action:active{filter:brightness(.93)}button:disabled{opacity:.3;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #7a9a55;outline-offset:2px}a{color:var(--green)}.ico{width:21px;height:21px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;vertical-align:middle;flex-shrink:0}i{display:flex}small{display:block;font-size:14px;color:var(--muted);font-weight:450}b{font-weight:680}h2{font-size:23px;letter-spacing:.02em}h3{font-size:17px;margin:24px 0 12px;display:flex;gap:8px;align-items:center}h3 svg{color:var(--green)}p{color:#576351;font-size:15px;line-height:1.7;margin:10px 0}strong,.textbtn{color:var(--green);font-size:14px}em,.count{display:inline-block;border-radius:7px;color:#9b5d33;background:#fff0d9;padding:2px 6px;font:600 11px/1.45 system-ui;vertical-align:middle;white-space:nowrap}.fixed{background:var(--pale);color:var(--green)}
+.wrap{max-width:1100px;margin:auto;padding:0 26px}header{padding-top:env(safe-area-inset-top)}.top,.brand,.clock,.heading,.row,.actions,.filters,.datewrap,.textbtn,.pair,.shoprow,.dayline{display:flex;align-items:center}.top{height:82px;gap:5px}.top button{min-width:44px;height:44px;border-radius:50%;color:var(--green)}.top button:not(.brand){background:#fff;border:1px solid var(--line)}.brand{gap:10px;font:700 27px/1 Georgia,serif;letter-spacing:-1px}.brand img{border-radius:13px}.clock{margin-left:auto;gap:6px;font-weight:600;color:var(--green);font-size:14px;margin-right:13px}.clock svg{width:16px}
+main{padding-bottom:calc(120px + var(--safe));overflow:clip}.cols{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:26px;align-items:start}.datewrap{gap:12px;margin-bottom:22px}.datewrap>button{min-height:50px;width:34px;color:var(--green)}.datebar{display:grid;flex:1;grid-template-columns:repeat(5,1fr);gap:10px}.datebar button{display:flex;justify-content:center;align-items:center;gap:10px;border-radius:16px;height:58px;color:#586750;border:1px solid var(--line);background:#fffefa}.datebar b{font-size:19px}.datebar button[aria-pressed=true],.filters [aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}.datebar [aria-pressed=true] small{color:#ebf1db}
+.hero{background:#eff4da url(./winter.svg) right center/auto 100% no-repeat;height:225px;border-radius:24px 24px 0 0;position:relative;display:flex;align-items:center;color:var(--bold);padding:0 5%}.dayline{gap:11px;font-size:16px;font-weight:700}.dayline b{font-size:13px;letter-spacing:.09em;background:#fffc;padding:4px 10px;border-radius:20px}.hero h1{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.045em;font-weight:820;margin:9px 0 0;line-height:1.23}.hero button{display:flex;align-items:center;gap:5px;min-height:44px;font-size:15px}.hero svg{width:17px}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px}.stats button+button{border-left:1px solid var(--line)}.stats b{display:block;font-size:25px;line-height:1.2;color:var(--bold);letter-spacing:-.025em}.stats span{display:block;color:var(--muted);font-size:14px;font-weight:500;margin-top:4px}
+.heading{justify-content:space-between;margin:26px 0 17px}.modes{display:flex;gap:2px;background:#ebeee2;border-radius:30px;padding:4px}.modes button{padding:7px 15px;color:#626f5e;font-size:14px;border-radius:26px}.modes button[aria-pressed=true]{color:var(--bold);background:white;box-shadow:0 1px 5px #22351c14}.item{width:100%;display:grid;grid-template-columns:70px 28px minmax(0,1fr);text-align:left;position:relative;align-items:center;padding-bottom:11px}.item:before{content:'';position:absolute;width:2px;background:#d7e0c9;left:78px;top:calc(50% - 5px);height:100%}.item:last-child:before{display:none}.dot{margin-left:4px;width:10px;height:10px;border-radius:50%;background:#93ab76;outline:4px solid var(--paper);z-index:1}.item time{font-size:17px;font-weight:690;color:var(--green);letter-spacing:-.02em}.key .dot{background:var(--green)}.event,.row{display:flex;align-items:center;gap:13px;width:100%;min-width:0;text-align:left}.event,.panel,.empty{border-radius:18px;box-shadow:0 3px 12px #31432504;border:1px solid var(--line);background:white}.event{padding:15px}.txt{flex:1;text-align:left;min-width:0;overflow-wrap:anywhere}.txt b{line-height:1.42}.txt small{margin-top:3px}.event>.ico,.row>.ico,.textbtn .ico{width:16px;color:#929f87}.badge{display:grid;place-items:center;flex-shrink:0;width:43px;height:43px;border-radius:14px;background:#e6efdb;color:#527547}.badge.food,.badge.cup,.badge.moon{background:#fff1d9;color:#a26c35}.badge.rail,.badge.plane{background:#e3f2ef;color:#38756a}.badge.users,.badge.bag,.badge.mic{background:#fceae4;color:#ad6553}.badge.ticket,.badge.music,.badge.camera{background:#efeafa;color:#826d9a}
+aside{position:sticky;top:16px}.panel{padding:20px;margin-bottom:16px}.panel h3{margin:0 0 10px}.panel p{margin-bottom:10px}.memo{background:#f0f4e5;border-color:#e0e8d2}.textbtn{gap:5px;min-height:40px}.row{padding:14px 0}.row+.row,.shoprow+.shoprow{border-top:1px solid var(--line)}.row:last-child{padding-bottom:3px}.row:first-child{padding-top:3px}.row .badge{width:37px;height:37px;border-radius:13px}.row small{font-size:13px}
+nav{position:fixed;bottom:calc(15px + var(--safe));left:50%;transform:translateX(-50%);width:min(620px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:8px;background:#fffefbf7;backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;box-shadow:0 5px 30px #26341f18;z-index:5}nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;color:#6f7868;gap:4px;padding:7px 0;font-size:13px;border-radius:18px}nav button[aria-pressed=true]{color:var(--bold);background:#e6efd7;font-weight:740}nav .ico{width:23px;height:23px}
+dialog{width:min(510px,100%);border:none;border-radius:26px;background:var(--paper);color:var(--ink);max-height:85dvh;padding:30px 23px 26px;overscroll-behavior:contain}body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:#17231266;backdrop-filter:blur(3px)}dialog h2{margin:10px 28px 15px 0}dialog h3{margin:0 0 5px}.handle{display:none}.close{position:absolute;right:12px;top:14px;width:40px;height:40px;border-radius:50%;background:#ebeee1}.place{background:white;border-radius:15px;border:1px solid var(--line);padding:17px;margin:16px 0}.place [lang]{color:var(--green);font-size:15px}.rule{padding-left:12px;border-left:3px solid #b6c49d}#toast{position:fixed;bottom:calc(112px + var(--safe));left:50%;transform:translateX(-50%);opacity:0;background:#243825;color:white;border-radius:20px;padding:10px 19px;pointer-events:none;transition:opacity .2s;width:max-content;max-width:90vw;z-index:11;font-size:14px}#toast.show{opacity:1}
+.primary,.action,.savefile,.next,.round,.danger{display:flex;justify-content:center;align-items:center;gap:7px;min-height:46px;border-radius:14px;font-size:15px;padding:9px 15px;text-decoration:none;font-weight:620}.primary,.purple.action,.round{background:var(--green);color:#fff}.primary .ico,.action .ico{width:18px}.action,.savefile,.next{color:var(--green);background:var(--pale)}.savefile,.next,.danger,form .primary,.calc .primary{width:100%;margin-top:14px}.danger{color:#ae443e}.actions,.filters{flex-wrap:wrap;gap:8px;margin-top:12px}.actions>*{flex:1;white-space:nowrap}
+
+.utility{margin:0 auto;max-width:640px;padding-top:12px}.utility>.heading,.utility>h2{margin:0 0 20px}.utility .panel{margin-top:16px}.balance{padding:24px;background:linear-gradient(115deg,#e9eed5,#e5f0d0);color:var(--bold);border-radius:20px}.balance h1{font-size:38px;letter-spacing:-1px}.filters{gap:6px;margin:14px 0}.filters button{font-size:14px;flex:1;padding:10px 4px;border-radius:12px;background:#f0f0e7;color:#576351}.empty{display:grid;place-items:center;gap:14px;color:var(--muted);padding:34px 10px}.panel .empty{border:none;box-shadow:none}.fine,#storage{font-size:13px;color:var(--muted)}.calc small,.calc label{color:var(--green);font-weight:630}.calc output,.calc input{display:block;font-size:32px;font-weight:700;overflow-wrap:anywhere;border:0;border-bottom:1px solid var(--line);padding:8px 0;background:none;border-radius:0}.round{margin:8px 0 0 auto;min-height:40px}.pair{gap:10px}.pair label{min-width:0;flex:1}.pair label:first-child{flex:1.5}label{display:block;font-size:14px;font-weight:620}form label{margin:10px 0 5px}select,input:not([type=checkbox],[type=file]){width:100%;font-size:16px;background:white;padding:12px;border:1px solid #ced6c0;border-radius:12px;display:block;margin-top:6px}input#money{font-size:30px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0}progress{display:block;width:100%;height:9px;accent-color:var(--green);border:0;border-radius:20px;overflow:hidden;margin:10px 0}progress::-webkit-progress-bar{background:#e8edde}progress::-webkit-progress-value{background:#739658}.panel label:has(input[type=checkbox]),.shoprow{display:flex;gap:11px;align-items:center;padding:11px 0;cursor:pointer;font-size:15px}input[type=checkbox]{width:22px;height:22px;flex-shrink:0;margin:0;accent-color:var(--green)}input:checked+span,.done{text-decoration:line-through;color:#84917d}.shoprow .txt{min-height:44px}
+@media(hover:hover){.datebar button:hover,.event:hover,.row:hover,.action:hover,.primary:hover,nav button:hover{filter:brightness(.965)}}
+@media(max-width:960px){.hero{height:18vw}.hero h1{font-size:3vw}.cols{grid-template-columns:minmax(0,1fr) 300px;gap:16px}.wrap{padding:0 18px}.hero button{font-size:13px}}
+@media(max-width:810px){.cols{display:block}.wrap{max-width:660px}.hero{height:min(34vw,208px)}.hero h1{font-size:min(5.8vw,38px)}aside{display:none}.datewrap{gap:0}.datewrap>button{display:none}.datebar{gap:6px}.datebar button{flex-direction:column;gap:1px;height:63px}.datebar small{font-size:12px}.datebar b{font-size:17px}.top{height:69px}.brand{font-size:24px}.brand img{width:33px;height:33px}.top button:not(.brand){background:none;border:0;min-width:38px}.clock{font-size:13px;margin-right:4px}.datewrap{margin-bottom:13px}}
+@media(max-width:620px){.wrap{padding:0 15px}.hero{border-radius:19px 19px 0 0;height:35vw;background-position:right -2.3vw center;padding-left:4.4%}.hero button{font-size:12px;gap:2px;min-height:34px}.hero button svg{width:14px}.hero h1{font-size:6vw;margin-top:6px}.dayline{gap:7px;font-size:13px}.dayline b{font-size:11px;padding:3px 7px}.stats{padding:11px 0;border-radius:0 0 18px 18px}.stats b{font-size:21px}.stats span{font-size:12px}.heading{margin:18px 0 11px}h2{font-size:20px}.modes button{font-size:13px;padding:6px 13px}.item{grid-template-columns:49px 20px minmax(0,1fr);padding-bottom:9px}.item time{font-size:14px}.item:before{left:56px;width:1.5px}.dot{width:8px;height:8px}.event{padding:12px 9px;gap:9px;border-radius:16px;min-height:73px}.event .badge{width:36px;height:36px;border-radius:12px}.event .ico{width:19px}.event>.ico{width:13px}.txt b{font-size:15px}.txt small{font-size:12.5px}.event .txt small{line-height:1.5}.panel{padding:15px}nav{bottom:0;border:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:7px 10px calc(7px + var(--safe));box-shadow:0 -5px 18px #20341608}nav button{font-size:12px;gap:3px;padding:6px 0;border-radius:15px}dialog{margin:auto auto 0;border-radius:24px 24px 0 0;padding:30px 19px calc(26px + var(--safe))}.handle{display:block;width:40px;height:4px;border-radius:5px;background:#d1d7c7;position:absolute;top:10px;left:calc(50% - 20px)}}
+@media(max-width:370px){.wrap{padding:0 11px}.brand{font-size:21px;gap:6px}.clock .ico{display:none}.top{gap:1px}.hero button{font-size:11px}.event .badge{display:none}.stats b{font-size:19px}.hero h1{font-size:5.7vw}.action{font-size:14px;padding:8px}.datebar b{font-size:16px}}
+
+.top .clock,.brand{white-space:nowrap}.badge.clock{margin:0}.brand{border-radius:12px!important}.item time{overflow-wrap:normal}.hero{background-size:100% 100%}.stats button,.item{touch-action:pan-y pinch-zoom}
+@media(max-width:620px){.top{gap:3px}.brand{font-size:22px;gap:7px}.top .clock{font-size:12px;gap:4px}.top .clock .ico{display:none}.hero{background-size:100% auto;background-position:right center;background-color:#e3edcd;height:33vw}.hero button{min-height:32px}.top button:not(.brand){min-width:34px}.item time{font-size:14px}.item time:first-child{line-height:1.25}}
+@media(max-width:350px){.brand{font-size:19px}.top .clock{font-size:11px}.top button:not(.brand){min-width:27px}}
+@media(min-width:811px){.hero{height:auto;aspect-ratio:600/214}}
+@media(min-width:621px) and (max-width:810px){.hero{height:auto;aspect-ratio:600/214}}
+.locked header,.locked nav{display:none}.unlock{max-width:525px;margin:10vh auto 0}.unlock .hero{height:auto;aspect-ratio:600/214}.unlock h1{font-size:clamp(23px,5.6vw,34px)}.unlock .panel{border-radius:0 0 22px 22px}.unlock p{margin:14px 0}.unlock button{width:100%}</style></head>
+<body><header><div class="wrap top"><button class="brand" data-tab="0"><img src="./icon.png" width="36" height="36" alt="">Seoul Days</button><span class="clock"></span><button data-tab="6" aria-label="收藏地點" title="收藏地點"><i data-icon="pin"></i></button><button data-tab="4" aria-label="更多功能" title="更多功能"><i data-icon="menu"></i></button></div></header>
+<div class="wrap"><main id="main"></main></div><nav aria-label="功能列"></nav><dialog id="detail"><div class="handle"></div><button aria-label="關閉" class="close" data-close><i data-icon="close"></i></button><div id="sheet"></div></dialog><div id="toast" role="status"></div>
+<script>const portable=true, prefix='seoul.days.v2.', keyName=prefix+'device', planName=prefix+'recent'
+const $one=s=>document.querySelector(s)
+let live=null,unlockCode='',updating=false,queued=null
+const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))
+function getSaved(k){try{return localStorage.getItem(k)}catch{return null}}
+function stash(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+async function unlock(raw,secret){
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(secret))throw Error('code')
+ const key=await crypto.subtle.importKey('raw',bytes(secret),'AES-GCM',false,['decrypt'])
+ const {box,iv}=JSON.parse(raw)
+ let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},key,bytes(box))
+ let plan=JSON.parse(new TextDecoder().decode(plain))
+ if(!plan.stamp||plan.trip.days.length!==5)throw Error('format')
+ return plan
+}
+async function retrieve(){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000)
+ try{
+ const r=await fetch('./plan.json?t='+Date.now(),{cache:'no-store',signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+ if(!r.ok)throw Error('network')
+ return await r.text()
+ }finally{clearTimeout(timer)}
+}
+const statusLine=()=>new Date(live.stamp).toLocaleString('zh-TW',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
+function activateView(){
+ document.body.classList.add('locked')
+ $one('main').innerHTML=`<div class="unlock"><section class="hero"><div><div class="dayline">首爾旅行手帳</div><h1>Seoul Days</h1></div></section><section class="panel"><h2>開啟私人行程</h2><p>第一次使用，請掃描你的私人 QR Code，或在下方貼上啟用碼。這台裝置會記住行程。</p><form id="activate"><input type="password" id="secret" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="私人啟用碼" placeholder="貼上私人啟用碼" required><button class="primary">開啟行程</button></form><p id="message" role="status"></p><small>iPhone 可以先在 Safari 選「分享 → 加入主畫面」，再從主畫面開啟並貼上啟用碼。</small></section></div>`
+ $one('#activate').onsubmit=e=>{e.preventDefault();let code=$one('#secret').value.trim().split('#open=').pop();launch(code,true)}
+}
+async function launch(code,first=false){
+ if(!code)return
+ let msg=$one('#message'),submit=$one('#activate button')
+ if(submit.disabled)return
+ submit.disabled=true;msg.textContent='正在開啟行程…'
+ let raw=getSaved(planName),plan
+ if(raw)try{plan=await unlock(raw,code)}catch{}
+ if(!plan){
+ try{raw=await retrieve()}catch{msg.textContent='無法取得行程。首次啟用需要網路，請連線後重試。';submit.disabled=false;return}
+ try{plan=await unlock(raw,code)}catch{msg.textContent='無法開啟。請確認啟用碼完整，或重新掃描私人 QR Code。';submit.disabled=false;return}
+ }
+ unlockCode=code;live=plan
+ let stored=stash(keyName,code)&&stash(planName,raw)
+ document.body.classList.remove('locked')
+ boot(plan.trip)
+ if(!stored)alert('瀏覽器未允許本機儲存。下次仍需要啟用碼。')
+ if(first&&!window.navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)setupHint()
+ syncNow(false)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(false)})
+ window.addEventListener('online',()=>syncNow(false))
+ window.addEventListener('pageshow',e=>{if(e.persisted)syncNow(false)})
+ setInterval(()=>{if(!document.hidden)syncNow(false)},180000)
+}
+async function syncNow(manual){
+ if(!live||updating)return
+ updating=true
+ if(manual)feedback('正在檢查行程…')
+ try{
+ const raw=await retrieve(),plan=await unlock(raw,unlockCode)
+ if(plan.stamp<=live.stamp){if(manual)feedback('已經是最新行程');return}
+ if(!stash(planName,raw))feedback('無法保存新版，請確認儲存空間')
+ queued=plan
+ applyUpdate()
+ }catch{if(manual)feedback('更新失敗，保留已儲存的行程')}
+ finally{updating=false}
+}
+let feedback=()=>{},applyUpdate=()=>{},setupHint=()=>{}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
+const fragment=location.hash.startsWith('#open=')?location.hash.slice(6):''
+if(location.hash)history.replaceState(null,'',location.pathname)
+activateView()
+launch(fragment||getSaved(keyName),!!fragment)
+
+
+function boot({days,dates,tasks,options,places,week,titles,notes,links,revision,changes,picks,queueRules,routeChicken,second,where,tripDates,titlesMini,stats}){
+const icons={
+save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+plane:'M2 15l8-6-6-5 2-1 9 3 4-3q4-2 3 2l-4 4 2 9-2 2-4-7-6 5v4H6l-1-4-4-1z',
+calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+history:'M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l4 2',
+home:'M2 11L12 3l10 8M5 9v12h5v-7h4v7h5V9',
+pin:'M20 10C20 16 12 22 12 22S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+list:'M9 5h11q1 0 1 1v14H4V6q0-1 1-1h1m2 7 3 3 6-6M9 3h6v4H9z',
+food:'M3 3v6q0 4 4 4t4-4V3M7 3v18M19 21V3q-5 3-5 11h5',
+ticket:'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM14 6v2m0 3v2m0 3v2',
+bag:'M4 8h16l1 13H3zM9 10V6a3 3 0 0 1 6 0v4',
+rail:'M6 3h12q2 0 2 2v11q0 2-2 2H6q-2 0-2-2V5q0-2 2-2ZM4 11h16M8 15h.4M16 15h.4M8 18l-3 4m11-4 3 4',
+mic:'M21 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM11 7L2 19l3 3 12-9M9 13l2 2',
+music:'M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+moon:'M20 15A9 9 0 1 1 9 4a8 8 0 0 0 11 11Z',
+camera:'M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+users:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-1q0-5 8-5t8 5v1M17 5q5 3 0 6m2 5q3 0 3 5',
+copy:'M9 8h12v13H9zM15 5V3H3v12h3',close:'M6 6l12 12M6 18 18 6',chev:'M9 5l7 7-7 7',check:'M4 12l5 5L20 6',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z'}
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],icon=k=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'
+Object.assign(icons,{menu:'M4 6h16M4 12h16M4 18h16',wallet:'M20 8V5H5a2 2 0 0 0 0 4h16v12H5a2 2 0 0 1-2-2V7M21 13h-6v4h6',swap:'M3 7h17l-4-4M21 17H4l4 4',plus:'M4 12h16M12 4v16',dots:'M4 12h.5m7.5 0h.5m7.5 0h.5',edit:'M4 15L16 3l5 5L9 20l-6 1zM13 6l5 5',cup:'M3 7h14v7a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 1 1 0 6h-2M7 2v2m5-2v2',left:'M15 5l-7 7 7 7',grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z'})
+all('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon))
+const main=$('#main'),dlg=$('#detail'),pages=['行程','記帳','匯率','採購','更多'],tabs=['calendar','wallet','swap','bag','grid'],keys=Object.keys(options)
+const timeFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+function now(){return new Date(Date.now()+32400000).toISOString().slice(0,10)}
+
+let day=tripDates.includes(now())?tripDates.indexOf(now()):2,mode=0,page=0,filter='全部',search='',toastTimer,checks={},memory='seoul27.checks'
+try{checks=JSON.parse(localStorage.getItem(memory)||'{}')||{}}catch{}
+function clock(){all('.top .clock').forEach(c=>c.innerHTML=icon('clock')+'首爾 '+timeFmt.format(new Date()))}
+setInterval(clock,15000)
+const pill=x=>x?'<em class="'+(x==='固定'||x==='已選定'?'fixed':'tentative')+'">'+x+'</em>':''
+const badge=x=>'<span class="badge '+x+'">'+icon(x)+'</span>'
+const link=k=>links[k]?'<a class="action" target="_blank" rel="noopener noreferrer" href="'+links[k][1]+'">'+links[k][0]+'</a>':''
+const row=(key,k,title,sub,tag='')=>`<button class="row" data-open="${key}">${badge(k)}<span class="txt"><b>${title}</b><small>${sub}</small></span>${pill(tag)}${icon('chev')}</button>`
+const concertDay=()=>day===2||day===3
+
+
+
+
+
+
+const quick2=['ddp','jo','?md','han','gong']
+function dateBar(){return '<div class="datebar">'+dates.map((v,i)=>`<button data-day="${i}" aria-pressed="${day===i}"><small>${now()===tripDates[i]?'今天':'週'+week[i]}</small><b>${v}</b></button>`).join('')+'</div>'}
+function hero(){return `<section class="hero"><div><div class="dayline"><b>DAY 0${day+1}</b> ${['跨年夜','元旦','首場','最終場','回程'][day]}</div>
+<h1>${titlesMini[day]}</h1><button data-open="${picks[day][0]}">${icon('pin')}${where[day]}${icon('chev')}</button></div></section>`}
+function schedule(){
+return '<div class="heading"><h2>當日行程</h2>'+(concertDay()?'<div class="modes"><button data-mode="0" aria-pressed="'+(!mode)+'">全部</button><button data-mode="1" aria-pressed="'+!!mode+'">入場時間</button></div>':'<button class="textbtn" data-open="'+quick2[day]+'">'+['跨年資訊','甜點候位','','','機場交通'][day]+icon('chev')+'</button>')+'</div><div class="timeline">'+days[day].map(([t,a,b,k,p,x,l,tag],i)=>{
+ if(mode&&concertDay()&&tag!=='固定')return ''
+ if(a==='核驗票券・領手環')b=t+'–'+x.split('至 ')[1].slice(0,5)+' 售票窗口開放'
+ let label=p?.startsWith('?')?(p==='?md'?'待交接':'待決定'):tag==='固定'?'':tag
+ return `<button class="item ${tag==='固定'?'key':''}" data-open="event${i}"><time>${t}</time><span class="dot"></span><span class="event">${badge(a.includes('吃早餐')?'cup':k)}<span class="txt"><b>${a} ${pill(label)}</b><small>${b}</small></span>${icon('chev')}</span></button>`
+}).join('')+'</div>'+(day<4?`<button class="next" data-day="${day+1}">下一天　${dates[day+1]}・${titles[day+1]}${icon('chev')}</button>`:'')}
+function timeline(){return `<div class="trip"><div class="datewrap"><button data-day="${day-1}" aria-label="前一天" ${day?'':'disabled'}>${icon('left')}</button>${dateBar()}<button data-day="${day+1}" aria-label="下一天" ${day===4?'disabled':''}>${icon('chev')}</button></div><div class="cols"><article id="swipe">${hero()}
+<div class="stats">${stats[day].map(([t,l])=>'<button data-open="event'+days[day].findIndex(r=>r[0]===t)+'"><b>'+t+'</b><span>'+l+'</span></button>').join('')}</div>
+<div id="schedule">${schedule()}</div></article>${aside()}</div></div>`}
+function aside(){return `<aside><section class="panel memo"><h3>${icon('star')} 今日提醒</h3><p>${notes[day]}</p><button class="textbtn" data-open="${quick2[day]}">${['跨年資訊','甜點候位','排隊與交接','晚餐地址','機場交通'][day]}${icon('chev')}</button></section><section class="panel"><h3>${icon('pin')} 常用地點</h3>${picks[day].map(k=>row(k,places[k][3],places[k][0],places[k][1])).join('')}</section><section class="panel"><h3>${icon('list')} 行前清單</h3>${progress()}<button data-tab="7" class="textbtn">查看清單 ${icon('chev')}</button></section></aside>`}
+function offline(){return '<h2>離線行程</h2><p>連網開啟時會下載新版，離線沿用裝置中上次成功儲存的版本。地圖和更新匯率需要網路。</p>'}
+function pending(){return '<h2>待決定 <span class="count">'+keys.length+' 項</span></h2>'+dates.map((v,i)=>{let ks=keys.filter(k=>options[k][0]===i);return ks.length?'<h3>'+v+'　週'+week[i]+'</h3><section class="panel">'+ks.map(k=>row('?'+k,k==='md'?'users':'food',options[k][1],options[k][2]+' · '+(k==='chicken'?'等朋友確認聚餐人數':options[k][4].map(p=>places[p][0]).join(' / ')),k==='md'?'待交接':'')).join('')+'</section>':''}).join('')}
+const groups={住宿交通:['home','exit','icn','gong','bus'],活動景點:['arena','iu','ddp','river','myeong','hong'],餐飲:['jo','han','tofu','gyo','soup','noodle','guro','jeon','rice','paris']}
+function locationList(){return Object.entries(groups).map(([g,ks])=>{if(filter!=='全部'&&filter!==g)return '';ks=ks.filter(k=>places[k].join(' ').toLowerCase().includes(search.toLowerCase()));return ks.length?'<h3>'+g+'</h3><section class="panel">'+ks.map(k=>row(k,places[k][3],places[k][0],places[k][1],k==='han'?'已選定':groups.餐飲.indexOf(k)>1?'候選':'')).join('')+'</section>':''}).join('')||'<p>找不到這個地點，試試中文或韓文店名。</p>'}
+function locations(){return '<h2>收藏地點</h2><input type="search" placeholder="搜尋地點、韓文地址" aria-label="搜尋地點"><div class="filters">'+['全部',...Object.keys(groups)].map(g=>'<button data-filter="'+g+'" aria-pressed="'+(filter===g)+'">'+g+'</button>').join('')+'</div><div id="places">'+locationList()+'</div>'}
+function progress(){let a=tasks.flatMap(g=>g[1]),n=a.filter(s=>checks[s.split('|')[0]]).length;return '<div><b>已完成 '+n+' / '+a.length+'</b><progress value="'+n+'" max="'+a.length+'"></progress></div>'}
+function checklist(){return '<h2>行前清單</h2><div id="progress" aria-live="polite">'+progress()+'</div><small id="storage">勾選進度存在這台裝置的目前瀏覽器。</small>'+tasks.map(([g,ss])=>'<h3>'+g+'</h3><section class="panel">'+ss.map(s=>{let [key,name]=s.split('|');return '<label><input type="checkbox" value="'+key+'" '+(checks[key]?'checked':'')+'><span>'+name+'</span></label>'}).join('')+'</section>').join('')+'<div class="actions">'+link('entry')+link('iu')+link('show')+link('rail')+'</div>'}
+function place(k){let [name,addr,desc]=places[k];return `<div class="place"><h3>${name}</h3><div lang="ko">${addr}</div><p>${desc}</p><div class="actions"><a class="action purple" target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/${encodeURIComponent(addr)}">${icon('pin')} Naver 地圖</a><button class="action" data-copy="${k}">${icon('copy')}複製${addr.startsWith('서울')?'地址':'地名'}</button></div></div>`}
+function choice(k){const [n,a,t,d,ps,l]=options[k];return '<strong>'+dates[n]+'　'+t+'　'+(k==='noodle'?'暫定':'待決定')+'</strong><h2>'+a+'</h2><p>'+d+'</p>'+(k==='md'?queueRules.map(s=>'<p class="rule">'+s+'</p>').join('')+place('noodle'):'')+ps.map(p=>place(p)+(p==='guro'?'<p>'+routeChicken+'</p><div class="actions">'+link('last')+link('guro')+'</div>':p==='jeon'?'<p>'+second+'</p>':'')).join('')+(l&&k!=='chicken'?'<div class="actions">'+link(l)+'</div>':'')+'<button class="next" data-day="'+n+'">查看 '+dates[n]+' 行程</button>'}
+function sheet(k){
+ if(k==='offline')return offline()
+ if(k==='history')return '<strong>'+revision+'</strong><h2>更新紀錄</h2>'+changes.map(c=>'<p>'+c+'</p>').join('')+'<button class="action purple" data-tab="5">查看待決定項目</button>'
+ if(k[0]==='?')return choice(k.slice(1))
+ if(k.startsWith('event')){
+ let [t,a,b,ic,p,d,l,tag]=days[day][Number(k.slice(5))]
+ if(p?.startsWith('?'))return choice(p.slice(1))
+ return '<strong>'+dates[day]+'　'+t+'　'+(tag||'預計')+'</strong><h2>'+a+'</h2><p>'+b+'</p>'+(d?'<p>'+d+'</p>':'')+(p?place(p):'')+(l?'<div class="actions">'+link(l)+'</div>':'')
+ }
+ return '<strong>地點資訊</strong>'+place(k)+'<div class="actions">'+link(k)+(k==='arena'?link('show')+link('md'):'')+(k==='gong'?link('rail'):'')+'</div>'
+}
+function notify(s){const t=$('#toast');(dlg.open?dlg:document.body).append(t);t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
+const dbkey='seoul27.bag',cats=['餐飲','交通','購物','周邊','住宿','其他'],cur=['KRW','TWD'],fmt=n=>Number(n).toLocaleString('zh-TW',{maximumFractionDigits:2}),cash=(n,c='KRW')=>(c==='KRW'?'₩':'NT$')+fmt(n)
+let buying=-1;let db={rate:40.421541,source:'參考匯率 · 2026-12-26',expenses:[],shop:[]},scope=-1,shopping='全部',from=0,val='10000'
+try{db=JSON.parse(localStorage.getItem(dbkey))||db}catch{}
+function persist(){try{localStorage.setItem(dbkey,JSON.stringify(db));localStorage.setItem(memory,JSON.stringify(checks));return true}catch{notify('無法存檔，請先匯出備份');return false}}
+const btn=(label,action,kind='primary',ic='plus')=>`<button class="${kind}" data-act="${action}">${icon(ic)}${label}</button>`
+const opts=(names,v)=>names.map((n,i)=>`<option value="${i}" ${i===v?'selected':''}>${esc(n)}</option>`).join('')
+const field=(label,name,v='',extra='')=>`<label>${label}<input name="${name}" value="${esc(v)}" ${extra}></label>`
+const select=(label,name,names,v)=>`<label>${label}<select name="${name}">${opts(names,v)}</select></label>`
+const storageNote='<p class="fine">資料只存在目前的瀏覽器或主畫面 App。換裝置前請到「更多」匯出備份。</p>'
+const priceInput='inputmode="decimal" type="number" min="0.01" max="999999999" step="0.01" required'
+function book(){
+ let a=db.expenses.filter(x=>scope<0||x.date===scope)
+ let tw=a.reduce((s,x)=>s+(x.unit?x.money:x.money/x.fx),0),kr=a.reduce((s,x)=>s+(x.unit?x.money*x.fx:x.money),0)
+ return `<div class="heading"><h2>旅行記帳</h2>${btn('記一筆','expense')}</div><div class="filters">${['全程',...dates].map((x,i)=>'<button data-scope="'+(i-1)+'" aria-pressed="'+(scope===i-1)+'">'+x+'</button>').join('')}</div>
+ <section class="balance"><small>${scope<0?'全程':dates[scope]}支出 · ${a.length} 筆</small><h1>${cash(Math.round(kr))}</h1>約 ${cash(Math.round(tw),'TWD')}</section>
+ <h3>支出明細</h3>${a.length?'<div class="panel">'+a.map(x=>`<button class="row" data-act="expense:${db.expenses.indexOf(x)}">${badge(['food','rail','bag','mic','home','wallet'][x.cat])}<span class="txt"><b>${esc(x.name)}</b><small>${dates[x.date]} · ${cats[x.cat]}</small></span><b>${cash(x.money,cur[x.unit])}</b>${icon('chev')}</button>`).join('')+'</div>':'<div class="empty">'+badge('wallet')+'還沒有支出紀錄</div>'}<p class="fine">每筆沿用記帳時的匯率。點選明細可修改或刪除。</p>${storageNote}`
+}
+function entry(i,suggest,amt,unit=0){
+ const x=db.expenses[i]||{name:suggest||'',money:amt||'',unit,cat:suggest?2:0,date:page===1&&scope>=0?scope:day,fx:db.rate}
+ return `<h2>${i>=0?'修改支出':'記一筆'}</h2><form data-form="expense" data-id="${i}">${field('花在哪裡','name',x.name,'maxlength="60" placeholder="例如　下午茶" required')}<div class="pair">${field('金額','money',x.money,priceInput)}${select('幣別','unit',cur,x.unit)}</div><div class="pair">${select('日期','date',dates,x.date)}${select('類別','cat',cats,x.cat)}</div>${field('記帳匯率（1 台幣可換的韓元）','fx',x.fx,'type="number" inputmode="decimal" step="any" min=".001" max="99999" required')}<p id="estimate"></p><button class="primary">儲存支出</button></form>${i>=0?btn('刪除此筆','drop:'+i,'danger','close'):''}`
+}
+function convert(){let n=Number(val);return Number.isFinite(n)&&n>=0?n*(from?db.rate:1/db.rate):0}
+function fx(){
+ return `<h2>匯率換算</h2><section class="panel calc"><label>${from?'台幣 TWD':'韓元 KRW'}<input id="money" aria-label="換算金額" type="number" inputmode="decimal" min="0" max="999999999" value="${esc(val)}"></label>${btn('對調','swap','round','swap')}<small>${from?'韓元 KRW':'台幣 TWD'}</small><output id="result">${cash(convert(),cur[1-from])}</output><div class="filters">${(from?[100,500,1000,2000]:[1000,5000,10000,50000]).map(n=>'<button data-act="preset:'+n+'">'+fmt(n)+'</button>').join('')}</div>${btn('用這個金額記帳','convert')}</section>
+ <section class="panel"><h3>1 台幣 ≈ ${+db.rate.toFixed(5)} 韓元</h3><p>${esc(db.source)}</p><div class="actions">${btn('手動設定','rate','action','edit')}${btn('更新匯率','fetch','action','history')}</div><p class="fine">參考值來自 <a href="https://github.com/fawazahmed0/exchange-api" rel="noreferrer" target="_blank">Exchange API</a>。可輸入實際換匯價格，已記錄的支出不受影響。</p></section>`
+}
+async function refreshRate(b){
+ b.disabled=true;b.textContent='更新中…'
+ try{let q=await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/twd.min.json',{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)}),j=await q.json()
+ if(!q.ok||!Number.isFinite(j.twd.krw)||j.twd.krw<1||j.twd.krw>10000||!/^\d{4}-\d\d-\d\d$/.test(j.date))throw Error()
+ if(!b.isConnected)return
+ db.rate=j.twd.krw;db.source='參考匯率 · '+j.date;render(false);if(persist())notify('已取得可用匯率')
+ }catch{notify('暫時無法連線，保留原匯率');b.disabled=false;b.textContent='更新匯率'}
+}
+function shop(){
+ let a=db.shop,done=a.filter(x=>x.done).length
+ return `<div class="heading"><h2>採購清單</h2>${btn('新增品項','shop')}</div><section class="panel"><b>已買 ${done} / ${a.length} 項</b><progress value="${done}" max="${a.length||1}"></progress><small>未買預算　${cash(a.reduce((s,x)=>s+(x.done?0:x.price*x.qty),0))}</small></section>
+ <div class="filters">${['全部','還沒買','已買'].map(t=>'<button data-buy="'+t+'" aria-pressed="'+(shopping===t)+'">'+t+'</button>').join('')}</div>
+ <section class="panel">${a.map((x,i)=>(shopping==='全部'||(shopping==='已買')===x.done)?`<div class="shoprow"><input type="checkbox" data-tick="${i}" aria-label="已購買 ${esc(x.name)}" ${x.done?'checked':''}><button class="txt" data-act="shop:${i}"><b class="${x.done?'done':''}">${esc(x.name)} × ${x.qty}</b><small>${esc(x.store||'店家未定')}${x.price?' · '+cash(x.price*x.qty):''}</small></button><button class="textbtn" data-act="buy:${i}">記帳</button></div>`:'').join('')||'<div class="empty">'+badge('bag')+(a.length?'這裡暫時沒有品項':'先加一樣想在首爾買的東西吧')+'</div>'}</section><p class="fine">勾選代表已買。點「記帳」輸入實付價格，儲存後會一起勾選。</p>${storageNote}`
+}
+function shoppingForm(i){
+ let x=db.shop[i]||{qty:1}
+ return `<h2>${i>=0?'修改品項':'新增品項'}</h2><form data-form="shop" data-id="${i}">${field('想買什麼','name',x.name,'maxlength="60" required placeholder="例如　演唱會周邊"')}${field('店家或地區','store',x.store,'maxlength="60" placeholder="店家或地區…"')}<div class="pair">${field('預計單價（₩）','price',x.price||'','type="number" min="0" max="999999999" inputmode="numeric" placeholder="選填"')}${field('數量','qty',x.qty,'type="number" inputmode="numeric" required min="1" max="999"')}</div><button class="primary">儲存品項</button></form>${i>=0?btn('移除品項','remove:'+i,'danger','close'):''}`
+}
+function more(){
+ return '<h2>更多功能</h2><section class="panel"><b>私人行程</b><p>行程版本　'+statusLine()+'（首爾時間）</p><div class="actions"><button class="action" data-sync>檢查更新</button><button class="action" data-install>主畫面設定</button></div></section><section class="panel">'+[['list','行前清單',7],['pin','收藏地點',6],['clock','待決定',5],['save','離線版','offline'],['history','更新紀錄','history']].map(([ic,t,k])=>'<button class="row" data-'+(typeof k==='number'?'tab':'open')+'="'+k+'">'+badge(ic)+'<b class="txt">'+t+'</b>'+icon('chev')+'</button>').join('')+'</section><h3>我的資料</h3><div class="panel">'+storageNote+'<div class="actions">'+btn('匯出備份','export','action','save')+btn('匯入備份','import','action','list')+'</div><input type="file" id="restore" accept=".json,application/json" hidden></div>'
+}
+function render(scroll=true){
+ $('nav').innerHTML=pages.map((v,i)=>`<button data-tab="${i}" aria-pressed="${Math.min(page,4)===i}">${icon(tabs[i])}${v}</button>`).join('')
+ const html=[timeline,book,fx,shop,more,pending,locations,checklist][page]()
+ main.innerHTML=page?'<article class="utility">'+(page>4?'<button class="textbtn" data-tab="4">'+icon('left')+'更多</button>':'')+html+'</article>':html
+ clock();if(scroll)window.scrollTo(0,0)
+}
+function show(html){$('#sheet').innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;estimate()}
+function estimate(){let f=$('form[data-form=expense]');if(f){let x=f.elements;$('#estimate').textContent=Number(x.money.value)>0&&Number(x.fx.value)>0?'約 '+cash(x.money.value*(+x.unit.value?+x.fx.value:1/x.fx.value),cur[1-x.unit.value]):''}}
+function go(d){
+ if(d<0||d>4)return
+ let delta=d-day;day=d;page=0;mode=0;render()
+ if(delta&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#swipe').animate([{opacity:.4,transform:'translateX('+(delta>0?45:-45)+'px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'})
+}
+let start
+main.addEventListener('touchstart',e=>{start=!page&&e.touches.length===1?e.touches[0]:null},{passive:true})
+main.addEventListener('touchend',e=>{if(!start||page)return
+ let p=e.changedTouches[0],dx=p.clientX-start.clientX,dy=p.clientY-start.clientY;start=null
+ if(Math.abs(dx)>54&&Math.abs(dx)>Math.abs(dy)*1.55)go(day+(dx<0?1:-1))
+},{passive:true})
+main.addEventListener('touchcancel',()=>start=null)
+document.addEventListener('keydown',e=>{if(page||dlg.open)return;if(e.key==='ArrowLeft')go(day-1);if(e.key==='ArrowRight')go(day+1)})
+function action(b){
+ buying=-1;let [k,n]=b.dataset.act.split(':'),i=n===undefined?-1:Number(n),x=db.shop[i]
+ if(k==='shop')show(shoppingForm(i))
+ if(k==='expense')show(entry(i))
+ if(k==='buy'){buying=i;show(entry(-1,x.name,x.price*x.qty));$('#sheet form button').textContent='儲存支出並標記已買'}
+ if(k==='convert'){if(+val>0&&+val<=999999999)show(entry(-1,'',+val,from));else notify('請輸入有效金額')}
+ if(k==='swap'){val=String(+convert().toFixed(2));from=1-from;render(false)}
+ if(k==='preset'){val=n;render(false)}
+ if(k==='rate')show('<h2>自訂匯率</h2><form data-form="rate">'+field('1 台幣能換多少韓元？','fx',db.rate,'type="number" step="any" min=".001" max="99999" inputmode="decimal" required')+'<button class="primary">套用匯率</button></form>')
+ if(k==='fetch')refreshRate(b)
+ if(k==='drop'||k==='remove'){if(confirm('確定要刪除這一筆嗎？')){(k==='drop'?db.expenses:db.shop).splice(i,1);dlg.close();render(false);persist()}}
+ if(k==='export'){
+ let a=document.createElement('a');a.download='Seoul-backup-'+now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({db,checks,version:1})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ if(k==='import')$('#restore').click()
+}
+document.addEventListener('submit',e=>{
+ e.preventDefault();let f=e.target,v=Object.fromEntries(new FormData(f)),k=f.dataset.form,i=Number(f.dataset.id)
+ if(k==='rate'){db.rate=Number(v.fx);db.source='手動設定'}
+ else{
+ if(!v.name.trim()){notify('請填寫名稱');return}
+ let a=k==='expense'?db.expenses:db.shop
+ let obj=k==='shop'?{name:v.name,qty:+v.qty,price:+v.price,store:v.store,done:a[i]?.done||false}:{name:v.name,date:+v.date,unit:+v.unit,cat:+v.cat,money:+v.money,fx:+v.fx}
+ if(i>=0)a[i]=obj;else a.unshift(obj)
+ if(k==='shop')shopping='全部';if(k==='expense'&&buying>=0){db.shop[buying].done=true;buying=-1}
+ if(k==='expense'&&scope!==-1)scope=obj.date
+ }
+ dlg.close();render(false);if(persist())notify(k==='expense'?'已儲存支出':k==='shop'?'已儲存採購品項':'已更新匯率')
+})
+async function restore(file){
+ if(!file)return
+ try{
+ let {db:b,checks:c,version}=JSON.parse(await file.text())
+ const str=v=>typeof v==='string'&&v.length<200,ok=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max,idx=(x,n)=>Number.isInteger(x)&&ok(x,0,n)
+ if(version!==1||!ok(b.rate,.001,99999)||!str(b.source)||!b.expenses.every(x=>str(x.name)&&idx(x.date,4)&&idx(x.unit,1)&&idx(x.cat,5)&&ok(x.money,.01,999999999)&&ok(x.fx,.001,99999))||!b.shop.every(x=>str(x.name)&&str(x.store)&&ok(x.price,0,999999999)&&Number.isInteger(x.qty)&&ok(x.qty,1,999)&&typeof x.done==='boolean')||typeof c!=='object'||Array.isArray(c)||!Object.values(c).every(x=>typeof x==='boolean'))throw Error()
+ if(confirm('用備份的 '+b.expenses.length+' 筆支出、'+b.shop.length+' 個品項、匯率與行前勾選取代目前紀錄？')){db=b;checks=c;render();if(persist())notify('還原成功')}
+ }catch{notify('無法匯入，請選擇匯出的資料備份')}
+}
+document.addEventListener('click',async e=>{
+ if(e.target===dlg&&(!e.target.matches(':hover')||e.clientY<dlg.getBoundingClientRect().top)){dlg.close();return}
+ const b=e.target.closest('button');if(!b)return
+ const {open,day:d,tab,copy,close,filter:f}=b.dataset
+ if(b.dataset.act){action(b);return}
+ if(b.dataset.scope!==undefined){scope=+b.dataset.scope;render(false);return}
+ if(b.dataset.buy){shopping=b.dataset.buy;render(false);return}
+ if(b.dataset.mode!==undefined){mode=Number(b.dataset.mode);$('#schedule').innerHTML=schedule();return}
+ if(copy){const value=places[copy][1];try{await navigator.clipboard.writeText(value);notify('已複製韓文地點')}catch{window.prompt('請長按複製',value)}return}
+ if(f){filter=f;all('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#places').innerHTML=locationList();return}
+ if(open){show(sheet(open));return}
+ if(dlg.open)dlg.close()
+ if(close!==undefined)return
+ if(d!==undefined){go(+d);return}
+ if(tab!==undefined){page=Number(tab);mode=0;search='';filter='全部';render()}
+})
+document.addEventListener('input',e=>{
+ if(e.target.type==='search'){search=e.target.value.trim();$('#places').innerHTML=locationList()}
+ if(e.target.id==='money'){val=e.target.value;$('#result').textContent=+val<0?'請輸入正數':cash(convert(),cur[1-from])}
+ estimate()
+})
+document.addEventListener('change',e=>{let el=e.target
+ if(el.id==='restore'){restore(el.files[0]);el.value='';return}
+ if(el.type!=='checkbox')return
+ if(el.dataset.tick!==undefined){db.shop[+el.dataset.tick].done=el.checked;render(false)}
+ else{checks[el.value]=el.checked;$('#progress').innerHTML=progress()}
+ persist()
+})
+render(false)
+
+
+feedback=notify
+applyUpdate=()=>{
+ if(!queued||dlg.open||document.querySelector('input:focus,select:focus'))return
+ let update=queued;queued=null
+ if(update.stamp<=live.stamp)return
+ live=update
+ ;({days,dates,tasks,options,places,week,titles,notes,links,revision,changes,picks,queueRules,routeChicken,second,where,tripDates,titlesMini,stats}=update.trip)
+ keys.splice(0,keys.length,...Object.keys(options))
+ render(false)
+ notify('已更新行程，記帳和採購清單都已保留')
+}
+dlg.addEventListener('close',applyUpdate)
+document.addEventListener('focusout',()=>setTimeout(applyUpdate,200))
+function setupCopy(){
+ show('<h2>行程已啟用</h2><p>日後連網開啟就會自動檢查更新，不用再匯入檔案。</p><p>想用 iPhone 主畫面開啟，先複製啟用碼，再從 Safari 的分享選單點「加入主畫面」。第一次從主畫面打開若要求啟用，貼上剛才的代碼即可。</p><small>啟用碼可以開啟私人行程，請勿轉傳。</small><button class="primary" style="width:100%;margin-top:15px" id="copySecret">複製啟用碼</button><button class="next" data-close>查看行程</button>')
+ document.getElementById('copySecret').onclick=async()=>{try{await navigator.clipboard.writeText(unlockCode);notify('已複製私人啟用碼')}catch{window.prompt('請長按複製啟用碼',unlockCode)}}
+}
+setupHint=setupCopy
+main.addEventListener('click',e=>{
+ if(e.target.closest('[data-sync]'))syncNow(true)
+ if(e.target.closest('[data-install]'))setupCopy()
+})
+
+
+}</script></body></html>
