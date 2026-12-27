@@ -330,13 +330,14 @@ dlg.addEventListener('close',applyUpdate)
 document.addEventListener('focusout',()=>setTimeout(applyUpdate,200))
 function setupCopy(){
  show('<h2>行程已啟用</h2><p>日後連網開啟就會自動檢查更新，不用再匯入檔案。</p><p>想用 iPhone 主畫面開啟，先複製啟用碼，再從 Safari 的分享選單點「加入主畫面」。第一次從主畫面打開若要求啟用，貼上剛才的代碼即可。</p><small>啟用碼可以開啟私人行程，請勿轉傳。</small><button class="primary" style="width:100%;margin-top:15px" id="copySecret">複製啟用碼</button><button class="next" data-close>查看行程</button>')
- document.getElementById('copySecret').onclick=async()=>{try{await navigator.clipboard.writeText(unlockCode);notify('已複製私人啟用碼')}catch{window.prompt('請長按複製啟用碼',unlockCode)}}
+ document.getElementById('copySecret').onclick=async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(unlockCode);notify('已複製私人啟用碼')}catch{window.prompt('請長按複製啟用碼',unlockCode)}}
 }
 setupHint=setupCopy
 main.addEventListener('click',e=>{
  if(e.target.closest('[data-sync]'))syncNow(true)
- if(e.target.closest('[data-install]'))setupCopy()
+ if(e.target.closest('[data-install]')){e.stopPropagation();setupCopy()}
 })
+
 
 
 }</script></body></html>
