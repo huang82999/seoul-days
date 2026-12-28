@@ -43,17 +43,13 @@ nav .add{width:54px;height:54px;margin:auto;padding:0;border-radius:50%;backgrou
 <script>const portable=true, prefix='seoul.days.v2.', keyName=prefix+'device', planName=prefix+'recent'
 const $one=s=>document.querySelector(s)
 let live=null,unlockCode='',updating=false,queued=null,stale=false
-// reload once a newer page is published, but never while something is being typed or saved
-const running=[document.currentScript.textContent,$one('style').textContent]
+// raise build with every page change: open pages reload when a higher one is published,
+// but never while something is being typed, and at most once every two minutes while caches catch up
+const build=2
 const busy=()=>document.querySelector('dialog[open],input:focus,select:focus,textarea:focus')
-function freshen(){if(stale)setTimeout(()=>{if(stale&&!busy())location.reload()},1500)}
+function freshen(){if(stale)setTimeout(()=>{if(!stale||busy())return;try{if(Date.now()-sessionStorage.getItem('seoul27.reload')<12e4)return;sessionStorage.setItem('seoul27.reload',Date.now())}catch{return}location.reload()},1500)}
 async function checkPage(){
- try{const r=await fetch('./index.html',{cache:'no-cache',credentials:'omit'}),html=await r.text()
- if(!r.ok||!html.includes('</html>')||running.every(t=>html.includes(t)))return
- const seen=JSON.parse(sessionStorage.getItem('seoul27.seen')||'[]'),id=html.length+':'+(html.match(/<script>[^]*?<\/script>/)||[''])[0].length
- if(seen.includes(id))return
- sessionStorage.setItem('seoul27.seen',JSON.stringify([...seen,id]));stale=true;freshen()
- }catch{}
+ try{const r=await fetch(location.pathname,{cache:'no-cache',credentials:'omit'}),n=/\nconst build=(\d+)\n/.exec(await r.text());stale=r.ok&&!!n&&+n[1]>build;freshen()}catch{}
 }
 const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))
 function getSaved(k){try{return localStorage.getItem(k)}catch{return null}}
