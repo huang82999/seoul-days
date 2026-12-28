@@ -25,7 +25,7 @@ dialog{width:min(510px,100%);border:none;border-radius:26px;background:var(--pap
 @media(min-width:811px){.hero{height:auto;aspect-ratio:600/214}}
 @media(min-width:621px) and (max-width:810px){.hero{height:auto;aspect-ratio:600/214}}
 .locked header,.locked nav{display:none}.unlock{max-width:525px;margin:10vh auto 0}.unlock .hero{height:auto;aspect-ratio:600/214}.unlock h1{font-size:clamp(23px,5.6vw,34px)}.unlock .panel{border-radius:0 0 22px 22px}.unlock p{margin:14px 0}.unlock button{width:100%}
-.close i,.top button i{justify-content:center}.next1{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 15px;margin-top:14px;border-radius:18px;background:var(--green);color:#fff}.next1 small{color:#e3ecd2;font-size:13px}.next1 .ico{width:18px}.next1 .txt b{font-size:16px}.tip{margin:12px 0 0;padding:14px 15px}.tip p{margin:0;font-size:14px}.wx{display:flex;align-items:center;gap:10px;font-size:14px}.wx .ico{color:var(--green)}.wx b{font-size:15px}.wx+p{margin-top:8px;padding-top:8px;border-top:1px solid #dde6cd}.wx a{font-size:12px;margin-left:auto}.past{opacity:.5}.now .event{border:2px solid var(--green)}
+.close i,.top button i{justify-content:center}.next1{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 15px;margin-top:14px;border-radius:18px;background:var(--green);color:#fff}.next1 small{color:#e3ecd2;font-size:13px}.next1 .ico{width:18px}.next1 .txt b{font-size:16px}.tip{margin:12px 0 0;padding:14px 15px}.tip p{margin:0;font-size:14px}.wx{display:flex;align-items:center;gap:10px;font-size:14px}.wx .ico{color:var(--green)}.wx b{font-size:15px}.wx+p{margin-top:8px;padding-top:8px;border-top:1px solid #dde6cd}.wx a{white-space:nowrap;font-size:12px;margin-left:auto}.past{opacity:.5}.now .event{border:2px solid var(--green)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.split span{background:#fff9;border-radius:12px;padding:9px 12px;font-weight:650}.split small{font-size:12px}.filters.sub{margin-top:-6px}.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pre button{display:grid;justify-items:center;gap:5px;padding:12px 4px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:14px}.pre small{font-size:12px}.pre .on{background:var(--pale);border-color:#c9d8b2}.bar{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:0 10px;margin-top:10px}.bar progress{grid-column:1/3;margin:5px 0 0;height:7px}
 textarea{width:100%;min-height:130px;font:inherit;font-size:16px;line-height:1.6;color:inherit;background:#fff;border:1px solid #ced6c0;border-radius:12px;padding:12px;margin-top:8px;resize:vertical}.big{font-size:32px;line-height:1.4;font-weight:750;margin:16px 0;overflow-wrap:anywhere;word-break:keep-all}.call{display:flex;align-items:center;gap:13px;padding:13px 0;text-decoration:none;color:inherit}.call+.call{border-top:1px solid var(--line)}.call strong{font-size:16px;white-space:nowrap}
 @media(min-width:811px){.tip p{display:none}.wx+p{display:none}}
@@ -45,7 +45,7 @@ const $one=s=>document.querySelector(s)
 let live=null,unlockCode='',updating=false,queued=null,stale=false
 // raise build with every page change: open pages reload when a higher one is published,
 // but never while something is being typed, and at most once every two minutes while caches catch up
-const build=3
+const build=4
 const busy=()=>document.querySelector('dialog[open],input:focus,select:focus,textarea:focus')
 function freshen(){if(stale)setTimeout(()=>{if(!stale||busy())return;try{if(Date.now()-sessionStorage.getItem('seoul27.reload')<12e4)return;sessionStorage.setItem('seoul27.reload',Date.now())}catch{return}location.reload()},1500)}
 async function checkPage(){
@@ -121,7 +121,7 @@ activateView()
 launch(fragment||getSaved(keyName),!!fragment)
 
 
-function boot({days,dates,tasks,options,places,week,titles,notes,links,revision,changes,picks,queueRules,routeChicken,second,where,tripDates,titlesMini,stats,wish=[]}){
+function boot({days,dates,tasks,options,places,week,titles,notes,links,picks,routeChicken,second,where,tripDates,titlesMini,stats,wish=[]}){
 const icons={
 save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
 plane:'M2 15l8-6-6-5 2-1 9 3 4-3q4-2 3 2l-4 4 2 9-2 2-4-7-6 5v4H6l-1-4-4-1z',
@@ -173,7 +173,7 @@ function nextCard(){
 const wxKey='seoul27.wx';let wx={}
 try{wx=JSON.parse(localStorage.getItem(wxKey))||{}}catch{}
 const sky=c=>c<1?'晴':c<3?'多雲時晴':c<4?'陰':c<50?'霧':c<60?'毛毛雨':[66,67].includes(c)?'凍雨':c<70?'雨':c<80?'雪':c<83?'陣雨':c<90?'陣雪':'雷雨'
-function weather(){const w=wx.days?.[tripDates[day]];if(!w)return '';const [c,hi,lo,pop]=w;return '<div class="wx">'+icon('cloud')+'<span><b>'+sky(c)+'　'+Math.round(lo)+'° ~ '+Math.round(hi)+'°</b><small>降水 '+(pop??0)+'%'+(lo<=-10?' · 非常冷，排隊備暖暖包':lo<=0?' · 注意保暖與結冰':'')+'</small></span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></div>'}
+function weather(){const w=wx.days?.[tripDates[day]];if(!w)return '';const [c,hi,lo,pop]=w;return '<div class="wx">'+icon('cloud')+'<span><b>'+sky(c)+'　'+Math.round(lo)+'° ~ '+Math.round(hi)+'°</b><small>降水 '+(pop??0)+'%'+(lo<=-10?' · 非常冷，備暖暖包':lo<=0?' · 注意保暖與結冰':'')+'</small></span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></div>'}
 function tip(){return '<section class="panel memo tip" id="tip">'+weather()+'<p>'+notes[day]+'</p></section>'}
 async function loadWeather(){
  if(Date.now()-(wx.at||0)<108e5)return
@@ -205,7 +205,7 @@ function schedule(){
  let [t,a,b,k,p,x,l,tag]=r
  if(mode&&concertDay()&&tag!=='固定')return null
  if(a==='核驗票券・領手環')b=t+'–'+x.split('至 ')[1].slice(0,5)+' 售票窗口開放'
- const m=mins(r),past=live&&i!==n&&(m===null||m<=T)&&all.slice(i+1).some(q=>mins(q)!==null&&mins(q)<=T),label=p?.startsWith('?')?'待決定':tag==='固定'?'':tag,map=go2(p)
+ const m=mins(r),past=live&&i!==n&&(m===null||m<=T)&&all.slice(i+1).some(q=>mins(q)!==null&&mins(q)<=T),label=p?.startsWith('?')?'待決定':tag==='固定'?'':tag,map=k==='plane'||p===(i?all[i-1][4]:'home')?'':go2(p)
  return [past,'<div class="item '+(tag==='固定'?'key ':'')+(past?'past':i===n?'now':'')+'"><time>'+t+'</time><span class="dot"></span><div class="event"><button class="ev" data-open="event'+i+'">'+badge(a.includes('吃早餐')?'cup':k)+'<span class="txt"><b>'+a+' '+pill(label)+'</b><small>'+b+'</small></span>'+(map?'':icon('chev'))+'</button>'+map+'</div></div>']
  }).filter(Boolean),gone=rows.filter(r=>r[0]).length
  return '<div class="heading"><h2>當日行程</h2>'+(concertDay()?'<div class="modes"><button data-mode="0" aria-pressed="'+!mode+'">全部</button><button data-mode="1" aria-pressed="'+!!mode+'">入場時間</button></div>':'<button class="textbtn" data-open="'+quick2[day]+'">'+quickName[day]+icon('chev')+'</button>')+'</div>'+(gone?'<button class="next gone" data-past>'+(showPast?'收起':'顯示')+'已結束的 '+gone+' 項</button>':'')+'<div class="timeline">'+rows.filter(r=>showPast||!r[0]).map(r=>r[1]).join('')+'</div>'+(day<4?'<button class="next" data-day="'+(day+1)+'">下一天　'+dates[day+1]+'・'+titles[day+1]+icon('chev')+'</button>':'')
@@ -213,11 +213,9 @@ function schedule(){
 function timeline(){return `<div class="trip"><div class="datewrap"><button data-day="${day-1}" aria-label="前一天" ${day?'':'disabled'}>${icon('left')}</button>${dateBar()}<button data-day="${day+1}" aria-label="下一天" ${day===4?'disabled':''}>${icon('chev')}</button></div><div class="cols"><article id="swipe"><div id="next">${nextCard()}</div>${hero()}
 <div class="stats">${stats[day].map(([t,l])=>'<button data-open="event'+days[day].findIndex(r=>r[0]===t)+'"><b>'+t+'</b><span>'+l+'</span></button>').join('')}</div>
 ${tip()}<div id="schedule">${schedule()}</div></article>${aside()}</div></div>`}
-function aside(){return `<aside><section class="panel memo"><h3>${icon('star')} 今日提醒</h3><p>${notes[day]}</p><button class="textbtn" data-open="${quick2[day]}">${quickName[day]}${icon('chev')}</button></section><section class="panel"><h3>${icon('pin')} 常用地點</h3>${picks[day].map(k=>row(k,places[k][3],places[k][0],places[k][1])).join('')}</section><section class="panel"><h3>${icon('list')} 行前清單</h3>${progress()}<button data-tab="7" class="textbtn">查看清單 ${icon('chev')}</button></section></aside>`}
-function offline(){return '<h2>離線行程</h2><p>連網開啟時會下載新版，離線沿用裝置中上次成功儲存的版本。韓文小卡、記帳和採購清單離線也能用，天氣會顯示上次更新的預報。地圖和更新匯率需要網路。</p>'}
-function pending(){return '<h2>待決定 <span class="count">'+keys.length+' 項</span></h2>'+dates.map((v,i)=>{let ks=keys.filter(k=>options[k][0]===i);return ks.length?'<h3>'+v+'　週'+week[i]+'</h3><section class="panel">'+ks.map(k=>row('?'+k,k==='md'?'users':'food',options[k][1],options[k][2]+' · '+(k==='chicken'?'等朋友確認聚餐人數':options[k][4].map(p=>places[p][0]).join(' / ')),k==='md'?'待交接':'')).join('')+'</section>':''}).join('')}
-const groups={住宿交通:['home','exit','icn','gong','bus'],活動景點:['arena','iu','ddp','river','myeong','hong'],購物:['daiso','daiso2'],餐飲:['jo','han','tofu','soup','noodle','guro','jeon','rice','paris']}
-function locationList(){return Object.entries(groups).map(([g,ks])=>{if(filter!=='全部'&&filter!==g)return '';ks=ks.filter(k=>places[k]&&places[k].join(' ').toLowerCase().includes(search.toLowerCase()));return ks.length?'<h3>'+g+'</h3><section class="panel">'+ks.map(k=>'<div class="rowgo">'+row(k,places[k][3],places[k][0],places[k][1],k==='han'?'暫訂':groups.餐飲.indexOf(k)>1?'候選':'')+go2(k)+'</div>').join('')+'</section>':''}).join('')||'<p>找不到這個地點，試試中文或韓文店名。</p>'}
+function aside(){return `<aside><section class="panel memo"><h3>${icon('star')} 今日提醒</h3><p>${notes[day]}</p><button class="textbtn" data-open="${quick2[day]}">${quickName[day]}${icon('chev')}</button></section><section class="panel"><h3>${icon('pin')} 常用地點</h3>${picks[day].map(k=>row(k,places[k][3],places[k][0],places[k][1])).join('')}</section><section class="panel"><h3>${icon('list')} 行李清單</h3>${progress()}<button data-tab="7" class="textbtn">打開清單 ${icon('chev')}</button></section></aside>`}
+const groups={住宿交通:['home','exit','icn','gong','bus'],活動景點:['arena','iu','ddp','river','myeong','hong'],購物:['daiso','daiso2'],餐飲:['jo','noodle','han','guro','jeon','rice']},stage={noodle:'暫定',han:'暫訂',guro:'候選',jeon:'候選'}
+function locationList(){return Object.entries(groups).map(([g,ks])=>{if(filter!=='全部'&&filter!==g)return '';ks=ks.filter(k=>places[k]&&places[k].join(' ').toLowerCase().includes(search.toLowerCase()));return ks.length?'<h3>'+g+'</h3><section class="panel">'+ks.map(k=>'<div class="rowgo">'+row(k,places[k][3],places[k][0],places[k][1],stage[k])+go2(k)+'</div>').join('')+'</section>':''}).join('')||'<p>找不到這個地點，試試中文或韓文店名。</p>'}
 function locations(){return '<h2>地點</h2><input type="search" placeholder="搜尋地點、韓文地址" aria-label="搜尋地點"><div class="filters">'+['全部',...Object.keys(groups)].map(g=>'<button data-filter="'+g+'" aria-pressed="'+(filter===g)+'">'+g+'</button>').join('')+'</div><div id="places">'+locationList()+'</div>'}
 let side=1
 const folded={},mine=g=>(db.pack||[]).filter(p=>p[0]===g).map(p=>['x'+p[0]+p[1],p[1],db.pack.indexOf(p)]),during=g=>g.startsWith('旅途'),isBag=g=>g.includes('行李'),groupItems=([g,ss])=>ss.map(s=>s.split('|')).concat(mine(g))
@@ -229,17 +227,15 @@ function checklist(){return '<div class="seg duo">'+['事前注意','行李清�
  return '<button class="fold" data-fold="'+i+'" aria-expanded="'+open+'"><b>'+g+'</b><small>'+(done===all.length?'完成':done+' / '+all.length)+'</small>'+icon('chev')+'</button>'+(open?'<section class="panel">'+(note?'<p class="note">'+note+'</p>':'')+all.map(([k,n,x])=>'<div class="pk"><label><input type="checkbox" value="'+esc(k)+'" '+(checks[k]?'checked':'')+'><span>'+esc(n)+'</span></label>'+(x===undefined?'':'<button data-unpack="'+x+'" aria-label="刪除 '+esc(n)+'">'+icon('close')+'</button>')+'</div>').join('')+'<form class="addpk" data-form="pack" data-id="'+i+'"><input name="name" maxlength="40" required aria-label="新增到'+g+'" placeholder="新增項目"><button class="primary">加入</button></form>'+(i?'':'<div class="actions">'+link('entry')+link('iu')+link('show')+'</div>')+'</section>':'')
  }).join('')+'<p class="fine" id="storage">勾選和自己新增的項目只存在這台裝置。</p>'}
 function place(k){let [name,addr,desc]=places[k];return `<div class="place"><h3>${name}</h3><div lang="ko">${addr}</div><p>${desc}</p><div class="actions"><a class="action purple" target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/${encodeURIComponent(addr)}">${icon('pin')} Naver 地圖</a><button class="action" data-copy="${k}">${icon('copy')}複製${addr.startsWith('서울')?'地址':'地名'}</button><button class="action" data-act="taxi:${k}">${icon('chat')} 給司機看</button></div></div>`}
-function choice(k){const [n,a,t,d,ps,l]=options[k];return '<strong>'+dates[n]+'　'+t+'　'+(k==='noodle'?'暫定':'待決定')+'</strong><h2>'+a+'</h2><p>'+d+'</p>'+(k==='md'?queueRules.map(s=>'<p class="rule">'+s+'</p>').join('')+place('noodle'):'')+ps.map(p=>place(p)+(p==='guro'?'<p>'+routeChicken+'</p><div class="actions">'+link('last')+link('guro')+'</div>':p==='jeon'?'<p>'+second+'</p>':'')).join('')+(l&&k!=='chicken'?'<div class="actions">'+link(l)+'</div>':'')+'<button class="next" data-day="'+n+'">查看 '+dates[n]+' 行程</button>'}
+function choice(k){const [n,a,t,d,ps,l]=options[k];return '<strong>'+dates[n]+'　'+t+'　'+'待決定'+'</strong><h2>'+a+'</h2><p>'+d+'</p>'+ps.map(p=>place(p)+(p==='guro'?'<p>'+routeChicken+'</p><div class="actions">'+link('last')+link('guro')+'</div>':p==='jeon'?'<p>'+second+'</p>':'')).join('')+(l&&k!=='chicken'?'<div class="actions">'+link(l)+'</div>':'')+'<button class="next" data-day="'+n+'">查看 '+dates[n]+' 行程</button>'}
 function sheet(k){
- if(k==='offline')return offline()
- if(k==='history')return '<strong>'+revision+'</strong><h2>更新紀錄</h2>'+changes.map(c=>'<p>'+c+'</p>').join('')+'<button class="action purple" data-tab="5">查看待決定項目</button>'
  if(k[0]==='?')return choice(k.slice(1))
  if(k.startsWith('event')){
  let [t,a,b,ic,p,d,l,tag]=days[day][Number(k.slice(5))]
  if(p?.startsWith('?'))return choice(p.slice(1))
  return '<strong>'+dates[day]+'　'+t+'　'+(tag||'預計')+'</strong><h2>'+a+'</h2><p>'+b+'</p>'+(d?'<p>'+d+'</p>':'')+(p?place(p):'')+(l?'<div class="actions">'+link(l)+'</div>':'')
  }
- return '<strong>地點資訊</strong>'+place(k)+'<div class="actions">'+link(k)+(k==='arena'?link('show')+link('md'):'')+(k==='gong'?link('rail'):'')+'</div>'
+ return '<strong>地點資訊</strong>'+place(k)+'<div class="actions">'+link(k)+(k==='arena'?link('show'):'')+(k==='gong'?link('rail'):'')+'</div>'
 }
 function notify(s){const t=$('#toast');(dlg.open?dlg:document.body).append(t);t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
@@ -328,12 +324,12 @@ function talk(){return '<h2>韓文小卡</h2><p>點一句就會放大，可以�
 function taxi(){return '<h2>搭計程車</h2><p>點一個地點，把韓文地址給司機看。</p><section class="panel">'+['home','arena','iu','jo','han'].filter(k=>places[k]).map(k=>'<button class="row" data-act="taxi:'+k+'">'+badge(places[k][3])+'<b class="txt">'+places[k][0]+'</b>'+icon('chev')+'</button>').join('')+'</section><p class="fine">其他地點可以到「工具 → 地點」點開後選「給司機看」。</p>'}
 function memo(){return '<h2>我的備忘</h2><textarea id="note" maxlength="5000" aria-label="我的備忘" placeholder="訂位代號、入場序號、保險公司電話…" style="min-height:45vh">'+esc(db.note||'')+'</textarea><p class="fine">自動儲存在這台裝置，不會上傳。請不要寫密碼或信用卡號。</p>'}
 function sos(){return '<h2>緊急電話</h2><p>點一下就會撥號。</p><section class="panel">'+calls.map(([n,t,d,tel])=>'<a class="call" href="tel:'+tel+'">'+badge('phone')+'<span class="txt"><b>'+t+'</b><small>'+d+'</small></span><strong>'+n+'</strong></a>').join('')+'</section><button class="next" data-tab="8">打開韓文求助用語</button>'}
-function more(){return '<h2>旅途工具</h2><div class="tiles">'+[['pin','地點','地圖、韓文地址、搜尋',6],['chat','韓文小卡','點菜、演唱會、求助',8],['car','搭計程車','給司機看的地址',9],['edit','我的備忘','訂位代號、入場序號',10],['clock','待決定',keys.length+' 項還沒選',5],['phone','緊急電話','報警、救護車、代表部',11],['swap','匯率換算','韓元與台幣',2],['save','備份與設定','匯出、更新、主畫面',12]].map(([ic,t,d,p])=>'<button data-tab="'+p+'">'+badge(ic)+'<span><b>'+t+'</b><small>'+d+'</small></span></button>').join('')+'</div>'}
-function settings(){return '<h2>備份與設定</h2><section class="panel"><b>我的資料</b>'+storageNote.replace('到「工具 → 備份與設定」匯出備份','先匯出備份')+'<div class="actions">'+btn('匯出備份','export','action','save')+btn('匯入備份','import','action','list')+'</div><input type="file" id="restore" accept=".json,application/json" hidden></section><section class="panel"><b>私人行程</b><p>行程版本　'+statusLine()+'（首爾時間）</p><div class="actions"><button class="action" data-sync>檢查更新</button><button class="action" data-install>主畫面設定</button></div></section><section class="panel">'+[['history','行程更新紀錄','history'],['save','離線使用說明','offline']].map(([ic,t,k])=>'<button class="row" data-open="'+k+'">'+badge(ic)+'<b class="txt">'+t+'</b>'+icon('chev')+'</button>').join('')+'</section>'}
+function more(){return '<h2>旅途工具</h2><div class="tiles">'+[['pin','地點','地圖、韓文地址、搜尋',6],['chat','韓文小卡','點菜、演唱會、求助',8],['car','搭計程車','給司機看的地址',9],['edit','我的備忘','訂位代號、入場序號',10],['phone','緊急電話','報警、救護車、代表部',11],['save','備份與設定','匯出、更新、主畫面',12]].map(([ic,t,d,p])=>'<button data-tab="'+p+'">'+badge(ic)+'<span><b>'+t+'</b><small>'+d+'</small></span></button>').join('')+'</div>'}
+function settings(){return '<h2>備份與設定</h2><section class="panel"><b>我的資料</b>'+storageNote.replace('到「工具 → 備份與設定」匯出備份','先匯出備份')+'<div class="actions">'+btn('匯出備份','export','action','save')+btn('匯入備份','import','action','list')+'</div><input type="file" id="restore" accept=".json,application/json" hidden></section><section class="panel"><b>私人行程</b><p>行程版本　'+statusLine()+'（首爾時間）</p><div class="actions"><button class="action" data-sync>檢查更新</button><button class="action" data-install>主畫面設定</button></div></section><p class="fine">第一次開啟後，沒有網路也能看行程、清單、韓文小卡和記帳。地圖、天氣和更新匯率需要網路。</p>'}
 function render(scroll=true){
  $('nav').innerHTML=navs.map(([t,ic,p],i)=>t?'<button data-tab="'+p+'" aria-pressed="'+(groupOf(page)===i)+'">'+icon(ic)+t+'</button>':'<button class="add" data-act="expense" aria-label="記一筆支出">'+icon('plus')+'</button>').join('')
- const html=[timeline,book,fx,shop,more,pending,locations,checklist,talk,taxi,memo,sos,settings][page](),seg=page>0&&page<4?'<div class="seg">'+['記帳','匯率','採購'].map((t,i)=>'<button data-tab="'+(i+1)+'" aria-pressed="'+(page===i+1)+'">'+t+'</button>').join('')+'</div>':''
- main.innerHTML=page?'<article class="utility">'+(page>4&&page!==7?'<button class="textbtn" data-tab="4">'+icon('left')+'工具</button>':'')+seg+html+'</article>':html
+ const html=[timeline,book,fx,shop,more,more,locations,checklist,talk,taxi,memo,sos,settings][page](),seg=page>0&&page<4?'<div class="seg">'+['記帳','匯率','採購'].map((t,i)=>'<button data-tab="'+(i+1)+'" aria-pressed="'+(page===i+1)+'">'+t+'</button>').join('')+'</div>':''
+ main.innerHTML=page?'<article class="utility">'+(page>5&&page!==7?'<button class="textbtn" data-tab="4">'+icon('left')+'工具</button>':'')+seg+html+'</article>':html
  if($('#next'))$('#next').shown=nextCard()
  clock();if(scroll)window.scrollTo(0,0)
 }
@@ -450,7 +446,7 @@ applyUpdate=()=>{
  let update=queued;queued=null
  if(update.stamp<=live.stamp)return
  live=update
- ;({days,dates,tasks,options,places,week,titles,notes,links,revision,changes,picks,queueRules,routeChicken,second,where,tripDates,titlesMini,stats,wish=[]}=update.trip)
+ ;({days,dates,tasks,options,places,week,titles,notes,links,picks,routeChicken,second,where,tripDates,titlesMini,stats,wish=[]}=update.trip)
  keys.splice(0,keys.length,...Object.keys(options))
  render(false)
  notify('已更新行程，記帳和採購清單都已保留')
