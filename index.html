@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.jsdelivr.net https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="zh-Hant"><head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.jsdelivr.net https://api.open-meteo.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcfbf5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Seoul Days"><meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><link rel="icon" href="./icon.png">
 <title>Seoul Days · 首爾旅行手帳</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{--green:#416843;--bold:#28492c;--muted:#6d7767;--pale:#eaf0df;--paper:#fcfbf5;--line:#e5e7dc;--ink:#273424;--safe:env(safe-area-inset-bottom,0px);background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overscroll-behavior-x:none}
@@ -36,6 +36,7 @@ nav .add{width:54px;height:54px;margin:auto;padding:0;border-radius:50%;backgrou
 .opts{display:grid;gap:7px;margin-top:7px}.c2{grid-template-columns:1fr 1fr}.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.c6{grid-template-columns:1.35fr repeat(5,minmax(0,1fr))}form .opt{margin:0;position:relative}.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.opt span{display:grid;justify-items:center;align-content:center;gap:4px;min-height:44px;height:100%;padding:6px 2px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;line-height:1.25;text-align:center}.opt input:checked+span{background:var(--green);border-color:var(--green);color:#fff;text-decoration:none}.opt input:focus-visible+span{outline:3px solid #7a9a55;outline-offset:2px}.amt{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;align-items:end}.amt input[type=number]{font-size:28px;font-weight:700;padding:8px 12px}.amt label{margin-bottom:0}.amt .opts span{min-height:56px;font-size:15px}.rowgo .row{padding:12px 0}.cap{margin-top:16px;font-weight:620;color:var(--ink)}#estimate{margin:6px 0 0;min-height:24px;font-size:14px}summary{padding:12px 0;font-size:14px;color:var(--muted);cursor:pointer}
 @media(max-width:620px){.txt b{font-size:16px}.txt small,.row small{font-size:13.5px}nav button{font-size:12.5px}.top button:not(.brand){min-width:44px}}
 .fold{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:14px;font-size:17px;text-align:left}.fold b{flex:1}.fold small{font-size:14px;font-weight:600}.fold .ico{width:16px;transition:transform .15s}.fold[aria-expanded=true] .ico{transform:rotate(90deg)}.pk{display:flex;align-items:center}.pk+.pk{border-top:1px solid var(--line)}.pk label{flex:1;margin:0;min-height:48px;font-size:16px}.pk button{width:44px;height:44px;display:grid;place-items:center;color:#929f87}.pk button .ico{width:15px}.note{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:#fff0d9;color:#7d4a26;font-size:14px}.addpk{display:flex;gap:8px;margin-top:12px}.addpk input{margin:0}form.addpk .primary{width:auto;margin:0;white-space:nowrap}
+.good{display:grid;grid-template-columns:88px minmax(0,1fr) 34px;gap:12px;align-items:start;padding:14px 0}.good+.good{border-top:1px solid var(--line)}.pic{display:grid;place-items:center;align-content:center;width:88px;height:88px;border-radius:14px;overflow:hidden;background:var(--pale);color:#7d9468;font-size:12px}.pic img{width:100%;height:100%;object-fit:cover}.good>.txt{min-height:60px}.good>.txt small{white-space:pre-line}.good>input{margin-top:4px;width:26px;height:26px}.good .actions{grid-column:1/4;margin:0}.good .action{min-height:42px}.photo{display:grid;place-items:center;align-content:center;gap:6px;min-height:120px;border:1.5px dashed #b6c49d;border-radius:15px;background:#fff;color:var(--green);cursor:pointer;overflow:hidden;text-align:center}.photo img,.show{display:block;max-width:100%;max-height:46vh;margin:auto;border-radius:12px}.wish{display:flex;align-items:center;gap:12px}
 @media(max-width:370px){.c6{grid-template-columns:repeat(3,1fr)}.wx a{display:none}}</style></head>
 <body><header><div class="wrap top"><button class="brand" data-tab="0"><img src="./icon.png" width="36" height="36" alt="">Seoul Days</button><span class="clock"></span><button data-tab="11" aria-label="緊急電話" title="緊急電話"><i data-icon="phone"></i></button></div></header>
 <div class="wrap"><main id="main"></main></div><nav aria-label="功能列"></nav><dialog id="detail"><div class="handle"></div><button aria-label="關閉" class="close" data-close><i data-icon="close"></i></button><div id="sheet"></div></dialog><div id="toast" role="status"></div>
@@ -112,7 +113,7 @@ activateView()
 launch(fragment||getSaved(keyName),!!fragment)
 
 
-function boot({days,dates,tasks,options,places,week,titles,notes,links,revision,changes,picks,queueRules,routeChicken,second,where,tripDates,titlesMini,stats}){
+function boot({days,dates,tasks,options,places,week,titles,notes,links,revision,changes,picks,queueRules,routeChicken,second,where,tripDates,titlesMini,stats,wish=[]}){
 const icons={
 save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
 plane:'M2 15l8-6-6-5 2-1 9 3 4-3q4-2 3 2l-4 4 2 9-2 2-4-7-6 5v4H6l-1-4-4-1z',
@@ -207,7 +208,7 @@ ${tip()}<div id="schedule">${schedule()}</div></article>${aside()}</div></div>`}
 function aside(){return `<aside><section class="panel memo"><h3>${icon('star')} 今日提醒</h3><p>${notes[day]}</p><button class="textbtn" data-open="${quick2[day]}">${quickName[day]}${icon('chev')}</button></section><section class="panel"><h3>${icon('pin')} 常用地點</h3>${picks[day].map(k=>row(k,places[k][3],places[k][0],places[k][1])).join('')}</section><section class="panel"><h3>${icon('list')} 行前清單</h3>${progress()}<button data-tab="7" class="textbtn">查看清單 ${icon('chev')}</button></section></aside>`}
 function offline(){return '<h2>離線行程</h2><p>連網開啟時會下載新版，離線沿用裝置中上次成功儲存的版本。韓文小卡、記帳和採購清單離線也能用，天氣會顯示上次更新的預報。地圖和更新匯率需要網路。</p>'}
 function pending(){return '<h2>待決定 <span class="count">'+keys.length+' 項</span></h2>'+dates.map((v,i)=>{let ks=keys.filter(k=>options[k][0]===i);return ks.length?'<h3>'+v+'　週'+week[i]+'</h3><section class="panel">'+ks.map(k=>row('?'+k,k==='md'?'users':'food',options[k][1],options[k][2]+' · '+(k==='chicken'?'等朋友確認聚餐人數':options[k][4].map(p=>places[p][0]).join(' / ')),k==='md'?'待交接':'')).join('')+'</section>':''}).join('')}
-const groups={住宿交通:['home','exit','icn','gong','bus'],活動景點:['arena','iu','ddp','river','myeong','hong'],餐飲:['jo','han','tofu','soup','noodle','guro','jeon','rice','paris']}
+const groups={住宿交通:['home','exit','icn','gong','bus'],活動景點:['arena','iu','ddp','river','myeong','hong'],購物:['daiso','daiso2'],餐飲:['jo','han','tofu','soup','noodle','guro','jeon','rice','paris']}
 function locationList(){return Object.entries(groups).map(([g,ks])=>{if(filter!=='全部'&&filter!==g)return '';ks=ks.filter(k=>places[k]&&places[k].join(' ').toLowerCase().includes(search.toLowerCase()));return ks.length?'<h3>'+g+'</h3><section class="panel">'+ks.map(k=>'<div class="rowgo">'+row(k,places[k][3],places[k][0],places[k][1],k==='han'?'暫訂':groups.餐飲.indexOf(k)>1?'候選':'')+go2(k)+'</div>').join('')+'</section>':''}).join('')||'<p>找不到這個地點，試試中文或韓文店名。</p>'}
 function locations(){return '<h2>地點</h2><input type="search" placeholder="搜尋地點、韓文地址" aria-label="搜尋地點"><div class="filters">'+['全部',...Object.keys(groups)].map(g=>'<button data-filter="'+g+'" aria-pressed="'+(filter===g)+'">'+g+'</button>').join('')+'</div><div id="places">'+locationList()+'</div>'}
 let onlyLeft=false
@@ -272,15 +273,30 @@ async function refreshRate(b){
  db.rate=j.twd.krw;db.source='參考匯率 · '+j.date;render(false);if(persist())notify('已取得可用匯率')
  }catch{notify('暫時無法連線，保留原匯率');b.disabled=false;b.innerHTML=icon('history')+'更新匯率'}
 }
-function shop(){
- let a=db.shop,done=a.filter(x=>x.done).length
- return `<div class="heading"><h2>採購清單</h2>${btn('新增品項','shop')}</div><section class="panel"><b>已買 ${done} / ${a.length} 項</b><progress value="${done}" max="${a.length||1}"></progress><small>未買預算　${cash(a.reduce((s,x)=>s+(x.done?0:x.price*x.qty),0))}</small></section>
- <div class="filters">${['全部','還沒買','已買'].map(t=>'<button data-buy="'+t+'" aria-pressed="'+(shopping===t)+'">'+t+'</button>').join('')}</div>
- <section class="panel">${a.map((x,i)=>(shopping==='全部'||(shopping==='已買')===x.done)?`<div class="shoprow"><input type="checkbox" data-tick="${i}" aria-label="已購買 ${esc(x.name)}" ${x.done?'checked':''}><button class="txt" data-act="shop:${i}"><b class="${x.done?'done':''}">${esc(x.name)} × ${x.qty}</b><small>${esc(x.store||'店家未定')}${x.price?' · '+cash(x.price*x.qty):''}</small></button><button class="textbtn" data-act="buy:${i}">記帳</button></div>`:'').join('')||'<div class="empty">'+badge('bag')+(a.length?'這裡暫時沒有品項':'先加一樣想在首爾買的東西吧')+'</div>'}</section><p class="fine">勾選代表已買。點「記帳」輸入實付價格，儲存後會一起勾選。</p>${storageNote}`
+const pics=new Map(),picOk=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/
+const idb=(mode,fn)=>new Promise((ok,no)=>{const q=indexedDB.open('seoul27',1);q.onupgradeneeded=()=>q.result.createObjectStore('pics');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('pics',mode);fn(t.objectStore('pics'));t.oncomplete=()=>{q.result.close();ok()};t.onerror=t.onabort=()=>{q.result.close();no(t.error)}}})
+async function loadPics(){try{let k,v;await idb('readonly',s=>{k=s.getAllKeys();v=s.getAll()});k.result.forEach((x,i)=>pics.set(x,v.result[i]));if(page===3&&!dlg.open)render(false)}catch{}}
+function putPic(id,data){pics.set(id,data);navigator.storage?.persist?.().catch(()=>{});idb('readwrite',s=>s.put(data,id)).catch(()=>notify('照片沒有存成功，請確認手機空間'))}
+function dropPic(id){if(id){pics.delete(id);idb('readwrite',s=>s.delete(id)).catch(()=>{})}}
+let draft
+const photoBox=src=>src?'<img src="'+src+'" alt="商品照片">點一下換照片':icon('camera')+'<b>加照片</b><small>拍照或從相簿選，截圖也可以</small>'
+async function pickPic(file){
+ if(!file)return
+ const box=$('#photo'),save=$('#sheet form .primary'),url=URL.createObjectURL(file);save.disabled=true
+ try{const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.75);if(!picOk.test(data))throw Error();draft=data;box.innerHTML=photoBox(data)}catch{notify('這張照片讀不到，請換一張')}
+ finally{URL.revokeObjectURL(url);save.disabled=false}
 }
-function shoppingForm(i){
- let x=db.shop[i]||{qty:1}
- return `<h2>${i>=0?'修改品項':'新增品項'}</h2><form data-form="shop" data-id="${i}">${field('想買什麼','name',x.name,'maxlength="60" required placeholder="例如　演唱會周邊"')}${field('店家或地區','store',x.store,'maxlength="60" placeholder="店家或地區…"')}<div class="pair">${field('預計單價（₩）','price',x.price||'','type="number" min="0" max="999999999" inputmode="numeric" placeholder="選填"')}${field('數量','qty',x.qty,'type="number" inputmode="numeric" required min="1" max="999"')}</div><button class="primary">儲存品項</button></form>${i>=0?btn('移除品項','remove:'+i,'danger','close'):''}`
+const webLink=t=>(/https:\/\/[^\s<>"']+/.exec(t||'')||[''])[0]
+function viewItem(i){const x=db.shop[i],src=pics.get(x.img),u=webLink(x.note);return '<strong>給店員看</strong><h2>'+esc(x.name)+'</h2>'+(src?'<img class="show" src="'+src+'" alt="'+esc(x.name)+'">':'')+'<div class="big" lang="ko" style="white-space:pre-line">'+(x.ko?esc(x.ko)+'\n':'')+(x.ko||!src?'':'이 제품을 찾고 있어요.\n')+'어디에 있나요?</div>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+(x.ko||src?'':'<p class="note">加上照片或韓文名稱，店員會更容易看懂。</p>')+'<div class="actions">'+btn('播放韓文','speak','primary','mic')+(u?'<a class="action" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">打開連結</a>':'')+btn('修改','shop:'+i,'action','edit')+'</div>'}
+function shop(){
+ const a=db.shop,done=a.filter(x=>x.done).length,seen=a.map((x,i)=>[x,i]).filter(([x])=>shopping==='全部'||(shopping==='已買')===x.done),stores=[...new Set(seen.map(([x])=>x.store||'店家未定'))],tips=wish.map((w,i)=>[w,i]).filter(([w])=>!a.some(x=>x.name===w.name))
+ const item=([x,i])=>'<div class="good"><button class="pic" data-act="'+(pics.has(x.img)?'view':'shop')+':'+i+'">'+(pics.has(x.img)?'<img src="'+pics.get(x.img)+'" alt="'+esc(x.name)+'">':icon('camera')+'加照片')+'</button><button class="txt" data-act="shop:'+i+'"><b class="'+(x.done?'done':'')+'">'+esc(x.name)+(x.qty>1?' × '+x.qty:'')+'</b><small>'+esc([x.ko,x.price?cash(x.price*x.qty):'',x.note].filter(Boolean).join('\n'))+'</small></button><input type="checkbox" data-tick="'+i+'" aria-label="已購買 '+esc(x.name)+'" '+(x.done?'checked':'')+'><div class="actions">'+btn('給店員看','view:'+i,'action','chat')+btn('記帳','buy:'+i,'action','wallet')+'</div></div>'
+ return '<div class="heading"><h2>採購清單</h2>'+btn('新增品項','shop')+'</div>'+tips.map(([w,i])=>'<section class="panel memo wish">'+badge('bag')+'<span class="txt"><b>'+esc(w.name)+'</b><small>'+esc(w.note)+'</small></span>'+btn('加入','wish:'+i)+'</section>').join('')+'<section class="panel"><b>已買 '+done+' / '+a.length+' 項</b><progress value="'+done+'" max="'+(a.length||1)+'"></progress><small>還沒買的預算　'+cash(a.reduce((s,x)=>s+(x.done?0:x.price*x.qty),0))+'</small></section><div class="filters">'+['全部','還沒買','已買'].map(t=>'<button data-buy="'+t+'" aria-pressed="'+(shopping===t)+'">'+t+'</button>').join('')+'</div>'+(stores.map(s=>'<h3>'+icon('pin')+' '+esc(s)+'</h3><section class="panel">'+seen.filter(([x])=>(x.store||'店家未定')===s).map(item).join('')+'</section>').join('')||'<section class="panel"><div class="empty">'+badge('bag')+(a.length?'這裡暫時沒有品項':'把特別想買的東西加進來，可以放照片')+'</div></section>')+'<p class="fine">勾選代表已買。點「記帳」輸入實付價格，儲存後會一起勾選。照片也只存在這台裝置，匯出備份時會一起帶走。</p>'
+}
+function shoppingForm(i,w){
+ draft=undefined
+ const x=db.shop[i]||{qty:1,...w}
+ return '<h2>'+(i>=0?'修改品項':'新增品項')+'</h2><form data-form="shop" data-id="'+i+'"><label class="photo" id="photo" for="pic">'+photoBox(pics.get(x.img))+'</label><input type="file" id="pic" accept="image/*" hidden>'+field('想買什麼','name',x.name,'maxlength="60" required placeholder="例如　軍用暖暖包"')+field('在哪裡買','store',x.store,'maxlength="60" list="stores" placeholder="例如　大創"')+'<datalist id="stores">'+['大創','Olive Young','便利商店','超市','明洞','東大門','弘大','演唱會周邊'].map(s=>'<option value="'+s+'">').join('')+'</datalist>'+field('韓文名稱（可不填）','ko',x.ko,'maxlength="60" lang="ko" placeholder="給店員看用的"')+field('備註（可不填）','note',x.note,'maxlength="190" placeholder="顏色、尺寸、網址"')+'<div class="pair">'+field('預計單價（₩）','price',x.price||'','type="number" min="0" max="999999999" inputmode="numeric" placeholder="選填"')+field('數量','qty',x.qty,'type="number" inputmode="numeric" required min="1" max="999"')+'</div><button class="primary">儲存品項</button></form>'+(i>=0?(pics.has(x.img)?btn('移除照片','unpic:'+i,'next','camera'):'')+btn('移除品項','remove:'+i,'danger','close'):'')
 }
 const phrases=[['餐廳',[['一個人可以用餐嗎？','한 명인데 식사할 수 있을까요?'],['要等多久？','얼마나 기다려야 하나요?'],['請不要做太辣','안 맵게 해 주세요.'],['有中文菜單嗎？','중국어 메뉴판 있나요?'],['我要外帶','포장해 주세요.'],['請幫我結帳','계산해 주세요.']]],['演唱會',[['在哪裡領入場手環？','입장 팔찌는 어디서 받나요?'],['彩排的隊伍在哪裡？','사운드체크 대기 줄은 어디인가요?'],['這是依入場序號排的隊伍嗎？','입장 번호 순서대로 서는 줄이 맞나요?'],['哪裡可以寄放物品？','물품 보관소가 어디인가요?'],['可以幫我拍照嗎？','사진 좀 찍어 주시겠어요?']]],['交通購物',[['這班車有到東大門歷史文化公園站嗎？','이 열차 동대문역사문화공원역에 가나요?'],['請幫我儲值 T-money','티머니 충전해 주세요.'],['可以刷卡嗎？','카드로 결제할 수 있나요?'],['可以退稅嗎？','택스 리펀드 되나요?'],['洗手間在哪裡？','화장실이 어디예요?']]],['需要幫忙',[['我不舒服，請幫幫我','몸이 안 좋아요. 도와주세요.'],['請幫我叫救護車','구급차를 불러 주세요.'],['最近的藥局在哪裡？','가까운 약국이 어디예요?'],['我的護照不見了','여권을 잃어버렸어요.'],['有會說中文的人嗎？','중국어 할 수 있는 분 계신가요?']]]]
 const calls=[['112','報警','24 小時，可請求中文口譯','112'],['119','火警・救護車','24 小時，可請求口譯','119'],['1330','韓國觀光諮詢','07:00–24:00，有中文','+8221330'],['010-9080-2761','代表部急難救助','僅限車禍、搶劫等緊急情況','+821090802761']]
@@ -317,6 +333,9 @@ document.addEventListener('keydown',e=>{if(page||dlg.open)return;if(e.key==='Arr
 function action(b){
  buying=-1;let [k,n]=b.dataset.act.split(':'),i=n===undefined?-1:Number(n),x=db.shop[i]
  if(k==='shop')show(shoppingForm(i))
+ if(k==='wish')show(shoppingForm(-1,wish[i]))
+ if(k==='view')show(viewItem(i))
+ if(k==='unpic'){dropPic(x.img);delete x.img;show(shoppingForm(i));render(false);persist()}
  if(k==='expense')show(entry(i))
  if(k==='buy'){buying=i;show(entry(-1,x.name,x.price*x.qty,0));$('#sheet form button').textContent='儲存支出並標記已買'}
  if(k==='pre')show(entry(-1,preset[i][0],'',1,preset[i][1],PRE))
@@ -329,9 +348,9 @@ function action(b){
  if(k==='preset'){val=n;render(false)}
  if(k==='rate')show('<h2>自訂匯率</h2><form data-form="rate">'+field('1 台幣能換多少韓元？','fx',db.rate,'type="number" step="any" min=".001" max="99999" inputmode="decimal" required')+'<button class="primary">套用匯率</button></form>')
  if(k==='fetch')refreshRate(b)
- if(k==='drop'||k==='remove'){if(confirm('確定要刪除這一筆嗎？')){(k==='drop'?db.expenses:db.shop).splice(i,1);dlg.close();render(false);persist()}}
+ if(k==='drop'||k==='remove'){if(confirm('確定要刪除這一筆嗎？')){if(k==='remove')dropPic(x.img);(k==='drop'?db.expenses:db.shop).splice(i,1);dlg.close();render(false);persist()}}
  if(k==='export'){
- let a=document.createElement('a');a.download='Seoul-backup-'+now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({db,checks,version:1})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ let a=document.createElement('a');a.download='Seoul-backup-'+now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({db,checks,version:1,pics:Object.fromEntries(db.shop.filter(x=>pics.has(x.img)).map(x=>[x.img,pics.get(x.img)]))})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
  if(k==='import')$('#restore').click()
 }
 document.addEventListener('submit',e=>{
@@ -342,7 +361,8 @@ document.addEventListener('submit',e=>{
  if(k==='expense'){if(!v.name.trim())v.name=cats[+v.cat];if(!(+v.fx>=.001&&+v.fx<=99999))v.fx=db.rate}
  if(!v.name.trim()){notify('請填寫名稱');return}
  let a=k==='expense'?db.expenses:db.shop
- let obj=k==='shop'?{name:v.name,qty:+v.qty,price:+v.price,store:v.store,done:a[i]?.done||false}:{name:v.name,date:+v.date,unit:+v.unit,cat:+v.cat,money:+v.money,fx:+v.fx}
+ let obj=k==='shop'?{name:v.name,qty:+v.qty,price:+v.price,store:v.store.trim(),ko:v.ko.trim(),note:v.note.trim(),img:a[i]?.img,done:a[i]?.done||false}:{name:v.name,date:+v.date,unit:+v.unit,cat:+v.cat,money:+v.money,fx:+v.fx}
+ if(k==='shop'&&draft){dropPic(obj.img);obj.img='p'+Date.now();putPic(obj.img,draft)}
  if(i>=0)a[i]=obj;else a.unshift(obj)
  if(k==='shop')shopping='全部';if(k==='expense'&&buying>=0){db.shop[buying].done=true;buying=-1}
  if(k==='expense'&&!inScope(obj))scope=obj.date
@@ -352,10 +372,10 @@ document.addEventListener('submit',e=>{
 async function restore(file){
  if(!file)return
  try{
- let {db:b,checks:c,version}=JSON.parse(await file.text())
+ let {db:b,checks:c,version,pics:ph={}}=JSON.parse(await file.text())
  const str=v=>typeof v==='string'&&v.length<200,ok=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max,idx=(x,n)=>Number.isInteger(x)&&ok(x,0,n)
- if(version!==1||!(b.pack===undefined||Array.isArray(b.pack)&&b.pack.length<=300&&b.pack.every(p=>Array.isArray(p)&&p.length===2&&p.every(str)))||!(b.note===undefined||typeof b.note==='string'&&b.note.length<=5000)||!ok(b.rate,.001,99999)||!str(b.source)||!b.expenses.every(x=>str(x.name)&&idx(x.date,5)&&idx(x.unit,1)&&idx(x.cat,9)&&ok(x.money,.01,999999999)&&ok(x.fx,.001,99999))||!b.shop.every(x=>str(x.name)&&str(x.store)&&ok(x.price,0,999999999)&&Number.isInteger(x.qty)&&ok(x.qty,1,999)&&typeof x.done==='boolean')||typeof c!=='object'||Array.isArray(c)||!Object.values(c).every(x=>typeof x==='boolean'))throw Error()
- if(confirm('用備份的 '+b.expenses.length+' 筆支出、'+b.shop.length+' 個品項、匯率與行前勾選取代目前紀錄？')){db={note:db.note,pack:db.pack,...b};checks=c;render();if(persist())notify('還原成功')}
+ if(version!==1||typeof ph!=='object'||!Object.entries(ph).every(([k,v])=>/^p\d+$/.test(k)&&typeof v==='string'&&v.length<3e6&&picOk.test(v))||!b.shop.every(x=>[x.ko,x.note].every(v=>v===undefined||str(v))&&(x.img===undefined||/^p\d+$/.test(x.img)))||!(b.pack===undefined||Array.isArray(b.pack)&&b.pack.length<=300&&b.pack.every(p=>Array.isArray(p)&&p.length===2&&p.every(str)))||!(b.note===undefined||typeof b.note==='string'&&b.note.length<=5000)||!ok(b.rate,.001,99999)||!str(b.source)||!b.expenses.every(x=>str(x.name)&&idx(x.date,5)&&idx(x.unit,1)&&idx(x.cat,9)&&ok(x.money,.01,999999999)&&ok(x.fx,.001,99999))||!b.shop.every(x=>str(x.name)&&str(x.store)&&ok(x.price,0,999999999)&&Number.isInteger(x.qty)&&ok(x.qty,1,999)&&typeof x.done==='boolean')||typeof c!=='object'||Array.isArray(c)||!Object.values(c).every(x=>typeof x==='boolean'))throw Error()
+ if(confirm('用備份的 '+b.expenses.length+' 筆支出、'+b.shop.length+' 個品項、匯率與行前勾選取代目前紀錄？')){db={note:db.note,pack:db.pack,...b};checks=c;pics.clear();Object.entries(ph).forEach(([k,v])=>pics.set(k,v));idb('readwrite',s=>{s.clear();pics.forEach((v,k)=>s.put(v,k))}).catch(()=>notify('照片沒有存成功，請確認手機空間'));render();if(persist())notify('還原成功')}
  }catch{notify('無法匯入，請選擇匯出的資料備份')}
 }
 document.addEventListener('click',async e=>{
@@ -387,6 +407,7 @@ document.addEventListener('input',e=>{
  estimate()
 })
 document.addEventListener('change',e=>{let el=e.target
+ if(el.id==='pic'){pickPic(el.files[0]);return}
  if(el.id==='restore'){restore(el.files[0]);el.value='';return}
  if(el.name==='date'){const f=el.form.elements;if(!f.money.value)f.unit.value=+el.value===PRE?1:0;estimate();return}
  if(el.type!=='checkbox')return
@@ -396,6 +417,7 @@ document.addEventListener('change',e=>{let el=e.target
 })
 render(false)
 loadWeather()
+loadPics()
 
 
 feedback=notify
@@ -404,7 +426,7 @@ applyUpdate=()=>{
  let update=queued;queued=null
  if(update.stamp<=live.stamp)return
  live=update
- ;({days,dates,tasks,options,places,week,titles,notes,links,revision,changes,picks,queueRules,routeChicken,second,where,tripDates,titlesMini,stats}=update.trip)
+ ;({days,dates,tasks,options,places,week,titles,notes,links,revision,changes,picks,queueRules,routeChicken,second,where,tripDates,titlesMini,stats,wish=[]}=update.trip)
  keys.splice(0,keys.length,...Object.keys(options))
  render(false)
  notify('已更新行程，記帳和採購清單都已保留')
