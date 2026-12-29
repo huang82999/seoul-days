@@ -45,7 +45,7 @@ const $one=s=>document.querySelector(s)
 let live=null,unlockCode='',updating=false,queued=null,stale=false
 // raise build with every page change: open pages reload when a higher one is published,
 // but never while something is being typed, and at most once every two minutes while caches catch up
-const build=13
+const build=14
 const busy=()=>document.querySelector('dialog[open],input:focus,select:focus,textarea:focus')
 function freshen(){if(stale)setTimeout(()=>{if(!stale||busy())return;try{if(Date.now()-sessionStorage.getItem('seoul27.reload')<12e4)return;sessionStorage.setItem('seoul27.reload',Date.now())}catch{return}location.reload()},1500)}
 async function checkPage(){
@@ -214,7 +214,7 @@ function timeline(){return `<div class="trip"><div class="datewrap"><button data
 <div class="stats">${stats[day].map(([t,l])=>'<button data-open="event'+days[day].findIndex(r=>r[0]===t)+'"><b>'+t+'</b><span>'+l+'</span></button>').join('')}</div>
 ${tip()}<div id="schedule">${schedule()}</div></article>${aside()}</div></div>`}
 function aside(){return `<aside><section class="panel memo"><h3>${icon('star')} 今日提醒</h3><p>${notes[day]}</p><button class="textbtn" data-open="${quick2[day]}">${quickName[day]}${icon('chev')}</button></section><section class="panel"><h3>${icon('pin')} 常用地點</h3>${picks[day].map(k=>row(k,places[k][3],places[k][0],places[k][1])).join('')}</section><section class="panel"><h3>${icon('list')} 行李清單</h3>${progress()}<button data-tab="7" class="textbtn">打開清單 ${icon('chev')}</button></section></aside>`}
-const groups={住宿交通:['home','exit','icn','gong','bus'],活動景點:['arena','iu','rbw','ddp','river','myeong','hong'],購物:['daiso','daiso2','off','oy','ducky','object','nobrand'],餐飲:['seol','som','shack','jo','hongo','noodle','mex','egg','han','rice','shack2','katsu','daehwa']},stage={mex:'暫訂',daehwa:'備案',hongo:'暫訂',shack2:'備案',katsu:'備案'}
+const groups={住宿交通:['home','exit','icn','gong','bus'],活動景點:['arena','iu','rbw','ddp','river','myeong','hong'],購物:['daiso','daiso2','off','oy','ducky','object','nobrand'],餐飲:['seol','som','shack','jo','hongo','noodle','mex','egg','han','rice','shack2','katsu','daehwa']},stage={mex:'備選',daehwa:'備選',hongo:'暫訂',shack2:'備案',katsu:'備案'}
 function locationList(){return Object.entries(groups).map(([g,ks])=>{if(filter!=='全部'&&filter!==g)return '';ks=ks.filter(k=>places[k]&&places[k].join(' ').toLowerCase().includes(search.toLowerCase()));return ks.length?'<h3>'+g+'</h3><section class="panel">'+ks.map(k=>'<div class="rowgo">'+row(k,places[k][3],places[k][0],places[k][1],stage[k])+go2(k)+'</div>').join('')+'</section>':''}).join('')||'<p>找不到這個地點，試試中文或韓文店名。</p>'}
 function locations(){return '<h2>地點</h2><input type="search" placeholder="搜尋地點、韓文地址" aria-label="搜尋地點"><div class="filters">'+['全部',...Object.keys(groups)].map(g=>'<button data-filter="'+g+'" aria-pressed="'+(filter===g)+'">'+g+'</button>').join('')+'</div><div id="places">'+locationList()+'</div>'}
 let side=1
