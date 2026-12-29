@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.jsdelivr.net https://api.open-meteo.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="zh-Hant"><head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://api.open-meteo.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcfbf5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Seoul Days"><meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><link rel="icon" href="./icon.png">
 <title>Seoul Days · 首爾旅行手帳</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{--green:#416843;--bold:#28492c;--muted:#6d7767;--pale:#eaf0df;--paper:#fcfbf5;--line:#e5e7dc;--ink:#273424;--safe:env(safe-area-inset-bottom,0px);background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overscroll-behavior-x:none}
@@ -39,13 +39,13 @@ nav .add{width:54px;height:54px;margin:auto;padding:0;border-radius:50%;backgrou
 .good{display:grid;grid-template-columns:88px minmax(0,1fr) 34px;gap:12px;align-items:start;padding:14px 0}.good+.good{border-top:1px solid var(--line)}.pic{display:grid;place-items:center;align-content:center;width:88px;height:88px;border-radius:14px;overflow:hidden;background:var(--pale);color:#7d9468;font-size:12px}.pic img{width:100%;height:100%;object-fit:cover}.good>.txt{min-height:60px}.good>.txt small{white-space:pre-line}.good>input{margin-top:4px;width:26px;height:26px}.good .actions{grid-column:1/4;margin:0}.good .action{min-height:42px}.photo{display:grid;place-items:center;align-content:center;gap:6px;min-height:120px;border:1.5px dashed #b6c49d;border-radius:15px;background:#fff;color:var(--green);cursor:pointer;overflow:hidden;text-align:center}.photo img,.show{display:block;max-width:100%;max-height:46vh;margin:auto;border-radius:12px}.seg.duo{grid-template-columns:1fr 1fr}.seg.duo small{display:inline;margin-left:6px;font-size:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.two>:nth-child(3){grid-column:1/-1}.photo+input+.action{width:100%;margin:10px 0 4px}.wish{display:flex;align-items:center;gap:12px}
 @media(max-width:370px){.c6{grid-template-columns:repeat(3,1fr)}.wx a{display:none}}</style></head>
 <body><header><div class="wrap top"><button class="brand" data-tab="0"><img src="./icon.png" width="36" height="36" alt="">Seoul Days</button><span class="clock"></span><button data-tab="11" aria-label="緊急電話" title="緊急電話"><i data-icon="phone"></i></button></div></header>
-<div class="wrap"><main id="main"></main></div><nav aria-label="功能列"></nav><dialog id="detail"><div class="handle"></div><button aria-label="關閉" class="close" data-close><i data-icon="close"></i></button><div id="sheet"></div></dialog><div id="toast" role="status"></div>
+<div class="wrap"><main id="main"></main></div><nav aria-label="功能列"></nav><dialog id="detail"><div class="handle"></div><button aria-label="關閉" class="close" data-close><i data-icon="close"></i></button><div id="sheet"></div></dialog><div id="toast" role="status"></div><input type="file" id="snap" accept="image/*" hidden>
 <script>const portable=true, prefix='seoul.days.v2.', keyName=prefix+'device', planName=prefix+'recent'
 const $one=s=>document.querySelector(s)
 let live=null,unlockCode='',updating=false,queued=null,stale=false
 // raise build with every page change: open pages reload when a higher one is published,
 // but never while something is being typed, and at most once every two minutes while caches catch up
-const build=6
+const build=7
 const busy=()=>document.querySelector('dialog[open],input:focus,select:focus,textarea:focus')
 function freshen(){if(stale)setTimeout(()=>{if(!stale||busy())return;try{if(Date.now()-sessionStorage.getItem('seoul27.reload')<12e4)return;sessionStorage.setItem('seoul27.reload',Date.now())}catch{return}location.reload()},1500)}
 async function checkPage(){
@@ -225,7 +225,7 @@ function checklist(){return '<div class="seg duo">'+['事前注意','行李清�
  const [g,,note]=group;if(isBag(g)!==!!side)return ''
  const all=groupItems(group),done=all.filter(x=>checks[x[0]]).length,open=!(folded[g]??(during(g)&&now()<tripDates[0]))
  return '<button class="fold" data-fold="'+i+'" aria-expanded="'+open+'"><b>'+g+'</b><small>'+(done===all.length?'完成':done+' / '+all.length)+'</small>'+icon('chev')+'</button>'+(open?'<section class="panel">'+(note?'<p class="note">'+note+'</p>':'')+all.map(([k,n,x])=>'<div class="pk"><label><input type="checkbox" value="'+esc(k)+'" '+(checks[k]?'checked':'')+'><span>'+esc(n)+'</span></label>'+(x===undefined?'':'<button data-unpack="'+x+'" aria-label="刪除 '+esc(n)+'">'+icon('close')+'</button>')+'</div>').join('')+'<form class="addpk" data-form="pack" data-id="'+i+'"><input name="name" maxlength="40" required aria-label="新增到'+g+'" placeholder="新增項目"><button class="primary">加入</button></form>'+(i?'':'<div class="actions">'+link('entry')+link('iu')+link('show')+'</div>')+'</section>':'')
- }).join('')+'<p class="fine" id="storage">勾選和自己新增的項目只存在這台裝置。</p>'}
+ }).join('')+'<p class="fine" id="storage">勾選和自己新增的項目會自動同步到你的其他裝置。</p>'}
 function place(k){let [name,addr,desc]=places[k];return `<div class="place"><h3>${name}</h3><div lang="ko">${addr}</div><p>${desc}</p><div class="actions"><a class="action purple" target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/${encodeURIComponent(addr)}">${icon('pin')} Naver 地圖</a><button class="action" data-copy="${k}">${icon('copy')}複製${addr.startsWith('서울')?'地址':'地名'}</button><button class="action" data-act="taxi:${k}">${icon('chat')} 給司機看</button></div></div>`}
 function choice(k){const [n,a,t,d,ps,l]=options[k];return '<strong>'+dates[n]+'　'+t+'　'+'待決定'+'</strong><h2>'+a+'</h2><p>'+d+'</p>'+ps.map(p=>place(p)+(p==='guro'?'<p>'+routeChicken+'</p><div class="actions">'+link('last')+link('guro')+'</div>':p==='jeon'?'<p>'+second+'</p>':'')).join('')+(l&&k!=='chicken'?'<div class="actions">'+link(l)+'</div>':'')+'<button class="next" data-day="'+n+'">查看 '+dates[n]+' 行程</button>'}
 function sheet(k){
@@ -242,12 +242,114 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
 const dbkey='seoul27.bag',cats=['餐飲','交通','購物','周邊','住宿','其他','機票','保險','門票','網卡 eSIM'],catIcon=['food','rail','bag','mic','home','wallet','plane','shield','ticket','sim'],PRE=5,dayName=i=>i===PRE?'出發前':dates[i],preset=[['機票',6],['住宿',4],['演唱會門票',8],['旅遊保險',7],['eSIM 網卡',9],['機場接送',1]],inScope=x=>scope===-1||(scope===-2?x.date!==PRE:x.date===scope),toTW=x=>x.unit?x.money:x.money/x.fx,cur=['KRW','TWD'],fmt=n=>Number(n).toLocaleString('zh-TW',{maximumFractionDigits:2}),cash=(n,c='KRW')=>(c==='KRW'?'₩':'NT$')+fmt(n)
 let buying=-1;let db={rate:40.421541,source:'參考匯率 · 2026-12-26',expenses:[],shop:[]},scope=-1,shopping='全部',from=0,val=''
 try{db=JSON.parse(localStorage.getItem(dbkey))||db}catch{}
-function persist(){try{localStorage.setItem(dbkey,JSON.stringify(db));localStorage.setItem(memory,JSON.stringify(checks));return true}catch{notify('無法存檔，請先匯出備份');return false}}
+// sync: each expense, item, tick and note is one encrypted record under a private Firebase path.
+// The newest change wins; edits made offline stay marked and go up after the next connection.
+const cloud='https://seoul-days-sync-default-rtdb.asia-southeast1.firebasedatabase.app',syncKey='seoul27.sync'
+const wordHash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return (a>>>0).toString(16)+(b>>>0).toString(16)}
+const toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),digest=async s=>toHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))
+const to64=u=>{let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(r)}
+let meta,firstRun=false,room,boxKey,feed,ready=false,sending=false,fetching=false,pushTimer,retryTimer,tries=0,beat=0,inbox=[],line=Promise.resolve()
+const absent=new Set(),recIds=new Map()
+// rev ties the notes about what was synced to the saved data; if they do not match, start over instead of reading the gap as deletions
+try{meta=JSON.parse(localStorage.getItem(syncKey));if(!db.rev||meta?.rev!==db.rev)meta=null}catch{}
+if(!meta?.k){meta={k:{},up:[],gone:[]};firstRun=true}
+// ids: entries from before sync get one from their content, so the same backup on two devices does not double up
+function tag(old){for(const l of [db.expenses,db.shop]){const seen={},top=l.reduce((m,x)=>Math.max(m,(x.at||0)+1),Date.now());l.forEach((x,i)=>{if(!x.id){if(old){const {id,at,img,...c}=x,h=wordHash(JSON.stringify(c)+!!img);seen[h]=(seen[h]||0)+1;x.id=h+'-'+seen[h]}else x.id=toHex(crypto.getRandomValues(new Uint8Array(8)))}x.at??=top-i})}}
+function records(){
+ const m={},put=(k,v)=>{m[k]=JSON.stringify(v)}
+ db.expenses.forEach(x=>put('e:'+x.id,x));db.shop.forEach(x=>put('s:'+x.id,x));(db.pack||[]).forEach(p=>put('k:'+p[0]+'\n'+p[1],1))
+ for(const k in checks)if(checks[k])put('c:'+k,true)
+ for(const k in meta.k)if(k[0]==='c')put(k,!!checks[k.slice(2)])
+ if(db.note||meta.k['n:'])put('n:',db.note||'')
+ if(meta.k['r:']||db.source!=='參考匯率 · 2026-12-26')put('r:',[db.rate,db.source])
+ return m
+}
+function track(){
+ tag();const m=records()
+ for(const k of new Set([...Object.keys(m),...Object.keys(meta.k)])){const s=m[k]??'null',o=meta.k[k];if(o?o[1]===s:s==='null')continue;meta.k[k]=[!o&&firstRun?1:Math.max(Date.now(),(o?.[0]||0)+1),s,1]}
+}
+function save(){db.rev=meta.rev=Date.now();try{localStorage.setItem(dbkey,JSON.stringify(db));localStorage.setItem(memory,JSON.stringify(checks));localStorage.setItem(syncKey,JSON.stringify(meta));return true}catch{notify('無法存檔，請先匯出備份');return false}}
+function persist(){track();const ok=save();paint();push();return ok}
+const syncText=()=>!ready?'目前連不上同步，新資料先存在這台裝置，連線後會自動補傳。':Object.values(meta.k).some(m=>m[2])||fetching?'正在同步…':'已同步。用同一個啟用碼開啟的裝置都會看到一樣的內容。'
+const storageNote=()=>'<p class="fine" data-cloud>'+syncText()+'</p>',paint=()=>all('[data-cloud]').forEach(e=>{e.textContent=syncText()})
+const typing=()=>dlg.open||document.querySelector('input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus')
+async function seal(u){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},boxKey,u)),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return to64(r)}
+async function unseal(s){const u=bytes(s);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},boxKey,u.subarray(12)))}
+const recId=async k=>{if(!recIds.has(k))recIds.set(k,(await digest(room+k)).slice(0,40));return recIds.get(k)}
+async function api(path,method='GET',body){const r=await fetch(cloud+'/r/'+room+path+'.json'+(method==='GET'?'':'?print=silent'),{method,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('sync');return method==='GET'?r.json():null}
+function merge(k,t,s){
+ const o=meta.k[k],v=JSON.parse(s),id=k.slice(2)
+ if(o&&o[0]===t&&o[1]===s){o[2]=0;return false}
+ if(k==='n:'&&o?.[0]===1&&o[2]){const mine=JSON.parse(o[1]);if(mine&&v&&!v.includes(mine)){db.note=(v+'\n\n'+mine).slice(0,5000);meta.k[k]=[Math.max(Date.now(),t+1),JSON.stringify(db.note),1];return true}}
+ if(o&&o[0]>t)return false
+ meta.k[k]=[t,s,0];if(o?.[1]===s)return false
+ if(k[0]==='e'||k[0]==='s'){const n=k[0]==='e'?'expenses':'shop',was=db[n].find(x=>x.id===id);if(was?.img&&was.img!==v?.img)forgetPic(was.img);db[n]=db[n].filter(x=>x.id!==id);if(v)db[n].push(v)}
+ if(k[0]==='k'){const [g,n]=id.split('\n');db.pack=(db.pack||[]).filter(p=>p[0]!==g||p[1]!==n);if(v)db.pack.push([g,n])}
+ if(k[0]==='c')checks[id]=!!v
+ if(k==='n:')db.note=v||''
+ if(k==='r:'&&v)[db.rate,db.source]=v
+ return true
+}
+function flush(){
+ if(typing())return
+ const l=inbox;inbox=[];let hit=false
+ for(const r of l)if(merge(...r))hit=true
+ if(hit){for(const n of ['expenses','shop'])db[n].sort((a,b)=>b.at-a.at);render(false)}
+ if(l.length)save()
+ paint();push();getPics()
+}
+async function receive(path,data,full){
+ const list=path==='/'?Object.values(data||{}):/^\/[^/]+$/.test(path)?[data]:null
+ if(!list){listen();return}
+ const have=new Set()
+ for(const r of list)if(r?.c)try{const {k,t,v}=JSON.parse(new TextDecoder().decode(await unseal(r.c)));if(t===r.t){inbox.push([k,t,v]);have.add(k)}}catch{}
+ if(full){ready=true;tries=0;for(const k in meta.k)if(!have.has(k))meta.k[k][2]=1}
+ flush();paint();push()
+}
+function listen(){
+ clearTimeout(retryTimer);if(!boxKey||document.hidden)return
+ feed?.close();ready=false;beat=Date.now()
+ const c=feed=new EventSource(cloud+'/r/'+room+'/d.json')
+ const take=e=>{beat=Date.now();const {path,data}=JSON.parse(e.data);line=line.then(()=>c===feed?receive(path,data,e.type==='put'&&path==='/'):0).catch(()=>{})}
+ c.addEventListener('put',take);c.addEventListener('patch',take);c.addEventListener('keep-alive',()=>{beat=Date.now()})
+ c.onerror=()=>{if(c!==feed)return;ready=false;paint();if(c.readyState===2)again()}
+}
+function again(){clearTimeout(retryTimer);retryTimer=setTimeout(listen,Math.min(60000,2000*2**tries++))}
+function push(){clearTimeout(pushTimer);pushTimer=setTimeout(send,400)}
+async function send(){
+ if(sending||!ready)return
+ const todo=Object.entries(meta.k).filter(([k,m])=>m[2]&&!inbox.some(([q,t])=>q===k&&t>=m[0]))
+ if(!todo.length&&!meta.gone.length)return
+ sending=true;let ok=false;paint()
+ try{
+  for(const [k,m] of todo)if(k[0]==='s'){const g=JSON.parse(m[1])?.img;if(g&&pics.has(g)&&!meta.up.includes(g)){await api('/p/'+g,'PUT',await seal(bytes(pics.get(g).split(',')[1])));meta.up.push(g)}}
+  if(todo.length){const out={};for(const [k,m] of todo)out[await recId(k)]={t:m[0],c:await seal(new TextEncoder().encode(JSON.stringify({k,t:m[0],v:m[1]})))};await api('/d','PATCH',out)
+   for(const [k,m] of todo){const c=meta.k[k];if(c[0]===m[0]&&c[1]===m[1])c[2]=0}}
+  for(const g of [...meta.gone]){if(!db.shop.some(x=>x.img===g)){await api('/p/'+g,'DELETE');meta.up=meta.up.filter(x=>x!==g)}meta.gone=meta.gone.filter(x=>x!==g)}
+  ok=true
+ }catch{ready=false;again()}
+ sending=false;save();paint();if(ok)push()
+}
+async function getPics(){
+ if(fetching||!ready)return
+ fetching=true;let n=0
+ try{for(const {img:g} of [...db.shop])if(g&&!pics.has(g)&&!absent.has(g)){paint();const s=await api('/p/'+g);if(!s){absent.add(g);continue}const d='data:image/jpeg;base64,'+to64(await unseal(s));if(!picOk.test(d)||!db.shop.some(x=>x.img===g))continue;pics.set(g,d);meta.up.push(g);n++;idb('readwrite',st=>st.put(d,g)).catch(()=>{});if(page===3&&!typing())render(false)}}catch{}
+ fetching=false;if(n)save();paint()
+}
+async function startSync(){
+ tag(true);track();firstRun=false;save()
+ room=await digest('seoul-days-sync:'+unlockCode);boxKey=await crypto.subtle.importKey('raw',bytes(unlockCode),'AES-GCM',false,['encrypt','decrypt'])
+ listen()
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)send();else listen()})
+ window.addEventListener('online',listen)
+ window.addEventListener('offline',()=>{ready=false;paint()})
+ window.addEventListener('pageshow',e=>{if(e.persisted)listen()})
+ setInterval(()=>{if(!document.hidden&&Date.now()-beat>75000)listen()},20000)
+}
 const btn=(label,action,kind='primary',ic='plus')=>`<button class="${kind}" data-act="${action}">${icon(ic)}${label}</button>`
 const opts=(names,v)=>names.map((n,i)=>`<option value="${i}" ${i===v?'selected':''}>${esc(n)}</option>`).join('')
 const field=(label,name,v='',extra='')=>`<label>${label}<input name="${name}" value="${esc(v)}" ${extra}></label>`
 const select=(label,name,names,v)=>`<label>${label}<select name="${name}">${opts(names,v)}</select></label>`
-const storageNote='<p class="fine">資料只存在目前的瀏覽器或主畫面 App。換裝置前請到「工具 → 備份與設定」匯出備份。</p>'
 const priceInput='inputmode="decimal" type="number" min="0.01" max="999999999" step="0.01" required'
 function book(){
  let a=db.expenses.filter(inScope),home=scope===-1||scope===PRE,sum=l=>l.reduce((s,x)=>s+toTW(x),0),before=now()<tripDates[0]
@@ -258,7 +360,7 @@ function book(){
  <section class="balance"><small>${scope===-1?'全程':scope===-2?'旅途中':dayName(scope)}支出 · ${a.length} 筆</small><h1>${home?cash(Math.round(tw),'TWD'):cash(Math.round(kr))}</h1>約 ${home?cash(Math.round(kr)):cash(Math.round(tw),'TWD')}${scope===-1?'<div class="split"><span><small>出發前</small>'+cash(Math.round(sum(a.filter(x=>x.date===PRE))),'TWD')+'</span><span><small>旅途中</small>'+cash(Math.round(sum(a.filter(x=>x.date!==PRE))),'TWD')+'</span></div>':''}</section>
  ${scope===PRE||scope===-1&&before?'<h3>出發前花費</h3><div class="pre">'+preset.map(([n,c],i)=>{const l=db.expenses.filter(x=>x.date===PRE&&x.cat===c);return '<button data-act="pre:'+i+'" class="'+(l.length?'on':'')+'">'+badge(catIcon[c])+n+'<small>'+(l.length?cash(Math.round(sum(l)),'TWD'):'點一下記帳')+'</small></button>'}).join('')+'</div>':''}
  ${share.length>1?'<h3>花在哪裡</h3><section class="panel">'+share.map(([c,v])=>'<div class="bar"><b>'+c+'</b><span>'+cash(Math.round(v),'TWD')+' · '+Math.round(v/tw*100)+'%</span><progress max="100" value="'+v/tw*100+'"></progress></div>').join('')+'</section>':''}
- <h3>支出明細</h3>${a.length?[PRE,0,1,2,3,4].map(d=>{const l=a.filter(x=>x.date===d);return l.length?'<div class="panel"><small>'+dayName(d)+' · '+cash(Math.round(sum(l)),'TWD')+'</small>'+l.map(line).join('')+'</div>':''}).join(''):'<div class="empty">'+badge('wallet')+'還沒有支出紀錄</div>'}<p class="fine">每筆沿用記帳時的匯率。點選明細可修改或刪除。</p>${storageNote}`
+ <h3>支出明細</h3>${a.length?[PRE,0,1,2,3,4].map(d=>{const l=a.filter(x=>x.date===d);return l.length?'<div class="panel"><small>'+dayName(d)+' · '+cash(Math.round(sum(l)),'TWD')+'</small>'+l.map(line).join('')+'</div>':''}).join(''):'<div class="empty">'+badge('wallet')+'還沒有支出紀錄</div>'}<p class="fine">每筆沿用記帳時的匯率。點選明細可修改或刪除。</p>${storageNote()}`
 }
 function entry(i,suggest,amt,unit,cat,date){
  date??=page===1&&scope>=0?scope:now()<tripDates[0]?PRE:tripDates.includes(now())?tripDates.indexOf(now()):day
@@ -282,10 +384,12 @@ const pics=new Map(),picOk=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/
 const idb=(mode,fn)=>new Promise((ok,no)=>{const q=indexedDB.open('seoul27',1);q.onupgradeneeded=()=>q.result.createObjectStore('pics');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('pics',mode);fn(t.objectStore('pics'));t.oncomplete=()=>{q.result.close();ok()};t.onerror=t.onabort=()=>{q.result.close();no(t.error)}}})
 async function loadPics(){try{let k,v;await idb('readonly',s=>{k=s.getAllKeys();v=s.getAll()});k.result.forEach((x,i)=>pics.set(x,v.result[i]));if(page===3&&!dlg.open)render(false)}catch{}}
 function putPic(id,data){pics.set(id,data);navigator.storage?.persist?.().catch(()=>{});idb('readwrite',s=>s.put(data,id)).catch(()=>notify('照片沒有存成功，請確認手機空間'))}
-function dropPic(id){if(id){pics.delete(id);idb('readwrite',s=>s.delete(id)).catch(()=>{})}}
+function forgetPic(id){pics.delete(id);idb('readwrite',s=>s.delete(id)).catch(()=>{})}
+function dropPic(id){if(id){forgetPic(id);meta.gone.push(id)}}
+const picId=()=>'p'+Date.now()+String(Math.floor(Math.random()*1000)).padStart(3,'0')
 let draft
 const photoBox=src=>src?'<img src="'+src+'" alt="商品照片">點一下換照片':icon('camera')+'<b>加照片</b><small>拍照或從相簿選，截圖也可以</small>'
-let snapFor=-1
+let snapFor=''
 async function shrink(file){
  const url=URL.createObjectURL(file)
  try{const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.75);if(picOk.test(data))return data}catch{}finally{URL.revokeObjectURL(url)}
@@ -299,23 +403,23 @@ async function pickPic(file){
 }
 async function snap(file){
  if(!file)return
- const x=db.shop[snapFor];if(!x){show(shoppingForm(-1));return pickPic(file)}
- const data=await shrink(file);if(!data)return
- dropPic(x.img);x.img='p'+Date.now();putPic(x.img,data);render(false);if(persist())notify('已加上照片')
+ if(!snapFor){show(shoppingForm(-1));return pickPic(file)}
+ const id=snapFor,data=await shrink(file),x=db.shop.find(x=>x.id===id);if(!data||!x)return
+ dropPic(x.img);x.img=picId();putPic(x.img,data);render(false);if(persist())notify('已加上照片')
 }
-document.addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(!f||page!==3)return;e.preventDefault();if($('#photo')&&dlg.open)pickPic(f);else if(!dlg.open){snapFor=-1;snap(f)}})
+document.addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(!f||page!==3)return;e.preventDefault();if($('#photo')&&dlg.open)pickPic(f);else if(!dlg.open){snapFor='';snap(f)}})
 // read() has to run directly in the tap; iPhone then shows its own small paste bubble to confirm
 async function pastePic(){
  let f;try{for(const it of await navigator.clipboard.read()){const t=it.types.find(t=>t.startsWith('image/'));if(t){f=await it.getType(t);break}}}catch{notify('還沒貼上，請再按一次並允許貼上');return}
  if(!f){notify('還沒複製到圖片，請先長按圖片選「拷貝」');return}
- if($('#photo')&&dlg.open)pickPic(f);else if(!dlg.open&&page===3){snapFor=-1;snap(f)}
+ if($('#photo')&&dlg.open)pickPic(f);else if(!dlg.open&&page===3){snapFor='';snap(f)}
 }
 const webLink=t=>(/https:\/\/[^\s<>"']+/.exec(t||'')||[''])[0]
 function viewItem(i){const x=db.shop[i],src=pics.get(x.img),u=webLink(x.note);return '<strong>給店員看</strong><h2>'+esc(x.name)+'</h2>'+(src?'<img class="show" src="'+src+'" alt="'+esc(x.name)+'">':'')+'<div class="big" lang="ko" style="white-space:pre-line">'+(x.ko?esc(x.ko)+'\n':'')+(x.ko||!src?'':'이 제품을 찾고 있어요.\n')+'어디에 있나요?</div>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+(x.ko||src?'':'<p class="note">加上照片或韓文名稱，店員會更容易看懂。</p>')+'<div class="actions">'+btn('播放韓文','speak','primary','mic')+(u?'<a class="action" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">打開連結</a>':'')+btn('修改','shop:'+i,'action','edit')+'</div>'}
 function shop(){
  const a=db.shop,done=a.filter(x=>x.done).length,seen=a.map((x,i)=>[x,i]).filter(([x])=>shopping==='全部'||(shopping==='已買')===x.done),stores=[...new Set(seen.map(([x])=>x.store||'店家未定'))],tips=wish.map((w,i)=>[w,i]).filter(([w])=>!a.some(x=>x.name===w.name))
  const item=([x,i])=>'<div class="good"><button class="pic" data-act="'+(pics.has(x.img)?'view':'snap')+':'+i+'">'+(pics.has(x.img)?'<img src="'+pics.get(x.img)+'" alt="'+esc(x.name)+'">':icon('camera')+'加照片')+'</button><button class="txt" data-act="shop:'+i+'"><b class="'+(x.done?'done':'')+'">'+esc(x.name)+(x.qty>1?' × '+x.qty:'')+'</b><small>'+esc([x.ko,x.price?cash(x.price*x.qty):'',x.note].filter(Boolean).join('\n'))+'</small></button><input type="checkbox" data-tick="'+i+'" aria-label="已購買 '+esc(x.name)+'" '+(x.done?'checked':'')+'><div class="actions">'+btn('給店員看','view:'+i,'action','chat')+btn('記帳','buy:'+i,'action','wallet')+'</div></div>'
- return '<h2>採購清單</h2><div class="two">'+btn('用照片新增','snap','primary','camera')+btn('貼上圖片','paste','primary','copy')+btn('手動輸入','shop','action')+'</div><input type="file" id="snap" accept="image/*" hidden>'+tips.map(([w,i])=>'<section class="panel memo wish">'+badge('bag')+'<span class="txt"><b>'+esc(w.name)+'</b><small>'+esc(w.note)+'</small></span>'+btn('加入','wish:'+i)+'</section>').join('')+'<section class="panel"><b>已買 '+done+' / '+a.length+' 項</b><progress value="'+done+'" max="'+(a.length||1)+'"></progress><small>還沒買的預算　'+cash(a.reduce((s,x)=>s+(x.done?0:x.price*x.qty),0))+'</small></section><div class="filters">'+['全部','還沒買','已買'].map(t=>'<button data-buy="'+t+'" aria-pressed="'+(shopping===t)+'">'+t+'</button>').join('')+'</div>'+(stores.map(s=>'<h3>'+icon('pin')+' '+esc(s)+'</h3><section class="panel">'+seen.filter(([x])=>(x.store||'店家未定')===s).map(item).join('')+'</section>').join('')||'<section class="panel"><div class="empty">'+badge('bag')+(a.length?'這裡暫時沒有品項':'把特別想買的東西加進來，可以放照片')+'</div></section>')+'<p class="fine">勾選代表已買。點「記帳」輸入實付價格，儲存後會一起勾選。照片也只存在這台裝置，匯出備份時會一起帶走。</p>'
+ return '<h2>採購清單</h2><div class="two">'+btn('用照片新增','snap','primary','camera')+btn('貼上圖片','paste','primary','copy')+btn('手動輸入','shop','action')+'</div>'+tips.map(([w,i])=>'<section class="panel memo wish">'+badge('bag')+'<span class="txt"><b>'+esc(w.name)+'</b><small>'+esc(w.note)+'</small></span>'+btn('加入','wish:'+i)+'</section>').join('')+'<section class="panel"><b>已買 '+done+' / '+a.length+' 項</b><progress value="'+done+'" max="'+(a.length||1)+'"></progress><small>還沒買的預算　'+cash(a.reduce((s,x)=>s+(x.done?0:x.price*x.qty),0))+'</small></section><div class="filters">'+['全部','還沒買','已買'].map(t=>'<button data-buy="'+t+'" aria-pressed="'+(shopping===t)+'">'+t+'</button>').join('')+'</div>'+(stores.map(s=>'<h3>'+icon('pin')+' '+esc(s)+'</h3><section class="panel">'+seen.filter(([x])=>(x.store||'店家未定')===s).map(item).join('')+'</section>').join('')||'<section class="panel"><div class="empty">'+badge('bag')+(a.length?'這裡暫時沒有品項':'把特別想買的東西加進來，可以放照片')+'</div></section>')+'<p class="fine">勾選代表已買。點「記帳」輸入實付價格，儲存後會一起勾選。照片也會同步。</p>'+storageNote()
 }
 function shoppingForm(i,w){
  draft=undefined
@@ -328,10 +432,10 @@ const card=(zh,ko)=>'<strong>給對方看</strong><h2>'+zh+'</h2><div class="big
 const left=()=>packKeys().filter(k=>!checks[k]).length
 function talk(){return '<h2>韓文小卡</h2><p>點一句就會放大，可以直接給對方看或播放。</p><div class="filters">'+phrases.map(([g],i)=>'<button data-group="'+i+'" aria-pressed="'+(pg===i)+'">'+g+'</button>').join('')+'</div><section class="panel">'+phrases[pg][1].map(([zh,ko],j)=>'<button class="row" data-act="say:'+pg+'-'+j+'"><span class="txt"><b>'+zh+'</b><small lang="ko">'+ko+'</small></span>'+icon('chev')+'</button>').join('')+'</section>'}
 function taxi(){return '<h2>搭計程車</h2><p>點一個地點，把韓文地址給司機看。</p><section class="panel">'+['home','arena','iu','jo','han'].filter(k=>places[k]).map(k=>'<button class="row" data-act="taxi:'+k+'">'+badge(places[k][3])+'<b class="txt">'+places[k][0]+'</b>'+icon('chev')+'</button>').join('')+'</section><p class="fine">其他地點可以到「工具 → 地點」點開後選「給司機看」。</p>'}
-function memo(){return '<h2>我的備忘</h2><textarea id="note" maxlength="5000" aria-label="我的備忘" placeholder="訂位代號、入場序號、保險公司電話…" style="min-height:45vh">'+esc(db.note||'')+'</textarea><p class="fine">自動儲存在這台裝置，不會上傳。請不要寫密碼或信用卡號。</p>'}
+function memo(){return '<h2>我的備忘</h2><textarea id="note" maxlength="5000" aria-label="我的備忘" placeholder="訂位代號、入場序號、保險公司電話…" style="min-height:45vh">'+esc(db.note||'')+'</textarea><p class="fine">自動儲存，加密後同步到你的其他裝置。請不要寫密碼或信用卡號。</p>'}
 function sos(){return '<h2>緊急電話</h2><p>點一下就會撥號。</p><section class="panel">'+calls.map(([n,t,d,tel])=>'<a class="call" href="tel:'+tel+'">'+badge('phone')+'<span class="txt"><b>'+t+'</b><small>'+d+'</small></span><strong>'+n+'</strong></a>').join('')+'</section><button class="next" data-tab="8">打開韓文求助用語</button>'}
 function more(){return '<h2>旅途工具</h2><div class="tiles">'+[['pin','地點','地圖、韓文地址、搜尋',6],['chat','韓文小卡','點菜、演唱會、求助',8],['car','搭計程車','給司機看的地址',9],['edit','我的備忘','訂位代號、入場序號',10],['phone','緊急電話','報警、救護車、代表部',11],['save','備份與設定','匯出、更新、主畫面',12]].map(([ic,t,d,p])=>'<button data-tab="'+p+'">'+badge(ic)+'<span><b>'+t+'</b><small>'+d+'</small></span></button>').join('')+'</div>'}
-function settings(){return '<h2>備份與設定</h2><section class="panel"><b>我的資料</b>'+storageNote.replace('到「工具 → 備份與設定」匯出備份','先匯出備份')+'<div class="actions">'+btn('匯出備份','export','action','save')+btn('匯入備份','import','action','list')+'</div><input type="file" id="restore" accept=".json,application/json" hidden></section><section class="panel"><b>私人行程</b><p>行程版本　'+statusLine()+'（首爾時間）</p><div class="actions"><button class="action" data-sync>檢查更新</button><button class="action" data-install>主畫面設定</button></div></section><p class="fine">第一次開啟後，沒有網路也能看行程、清單、韓文小卡和記帳。地圖、天氣和更新匯率需要網路。</p>'}
+function settings(){return '<h2>備份與設定</h2><section class="panel"><b>我的資料</b>'+storageNote()+'<div class="actions">'+btn('匯出備份','export','action','save')+btn('匯入備份','import','action','list')+'</div><input type="file" id="restore" accept=".json,application/json" hidden></section><section class="panel"><b>私人行程</b><p>行程版本　'+statusLine()+'（首爾時間）</p><div class="actions"><button class="action" data-sync>檢查更新</button><button class="action" data-install>主畫面設定</button></div></section><p class="fine">第一次開啟後，沒有網路也能看行程、清單、韓文小卡和記帳。地圖、天氣和更新匯率需要網路。</p>'}
 function render(scroll=true){
  $('nav').innerHTML=navs.map(([t,ic,p],i)=>t?'<button data-tab="'+p+'" aria-pressed="'+(groupOf(page)===i)+'">'+icon(ic)+t+'</button>':'<button class="add" data-act="expense" aria-label="記一筆支出">'+icon('plus')+'</button>').join('')
  const html=[timeline,book,fx,shop,more,more,locations,checklist,talk,taxi,memo,sos,settings][page](),seg=page>0&&page<4?'<div class="seg">'+['記帳','匯率','採購'].map((t,i)=>'<button data-tab="'+(i+1)+'" aria-pressed="'+(page===i+1)+'">'+t+'</button>').join('')+'</div>':''
@@ -357,7 +461,7 @@ document.addEventListener('keydown',e=>{if(page||dlg.open)return;if(e.key==='Arr
 function action(b){
  buying=-1;let [k,n]=b.dataset.act.split(':'),i=n===undefined?-1:Number(n),x=db.shop[i]
  if(k==='shop')show(shoppingForm(i))
- if(k==='snap'){snapFor=i;$('#snap').click()}
+ if(k==='snap'){snapFor=x?.id||'';$('#snap').click()}
  if(k==='paste')pastePic()
  if(k==='wish')show(shoppingForm(-1,wish[i]))
  if(k==='view')show(viewItem(i))
@@ -388,7 +492,8 @@ document.addEventListener('submit',e=>{
  if(!v.name.trim()){notify('請填寫名稱');return}
  let a=k==='expense'?db.expenses:db.shop
  let obj=k==='shop'?{name:v.name,qty:+v.qty,price:+v.price,store:v.store.trim(),ko:v.ko.trim(),note:v.note.trim(),img:a[i]?.img,done:a[i]?.done||false}:{name:v.name,date:+v.date,unit:+v.unit,cat:+v.cat,money:+v.money,fx:+v.fx}
- if(k==='shop'&&draft){dropPic(obj.img);obj.img='p'+Date.now();putPic(obj.img,draft)}
+ if(a[i]){obj.id=a[i].id;obj.at=a[i].at}
+  if(k==='shop'&&draft){dropPic(obj.img);obj.img=picId();putPic(obj.img,draft)}
  if(i>=0)a[i]=obj;else a.unshift(obj)
  if(k==='shop')shopping='全部';if(k==='expense'&&buying>=0){db.shop[buying].done=true;buying=-1}
  if(k==='expense'&&!inScope(obj))scope=obj.date
@@ -401,7 +506,7 @@ async function restore(file){
  let {db:b,checks:c,version,pics:ph={}}=JSON.parse(await file.text())
  const str=v=>typeof v==='string'&&v.length<200,ok=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max,idx=(x,n)=>Number.isInteger(x)&&ok(x,0,n)
  if(version!==1||typeof ph!=='object'||!Object.entries(ph).every(([k,v])=>/^p\d+$/.test(k)&&typeof v==='string'&&v.length<3e6&&picOk.test(v))||!b.shop.every(x=>[x.ko,x.note].every(v=>v===undefined||str(v))&&(x.img===undefined||/^p\d+$/.test(x.img)))||!(b.pack===undefined||Array.isArray(b.pack)&&b.pack.length<=300&&b.pack.every(p=>Array.isArray(p)&&p.length===2&&p.every(str)))||!(b.note===undefined||typeof b.note==='string'&&b.note.length<=5000)||!ok(b.rate,.001,99999)||!str(b.source)||!b.expenses.every(x=>str(x.name)&&idx(x.date,5)&&idx(x.unit,1)&&idx(x.cat,9)&&ok(x.money,.01,999999999)&&ok(x.fx,.001,99999))||!b.shop.every(x=>str(x.name)&&str(x.store)&&ok(x.price,0,999999999)&&Number.isInteger(x.qty)&&ok(x.qty,1,999)&&typeof x.done==='boolean')||typeof c!=='object'||Array.isArray(c)||!Object.values(c).every(x=>typeof x==='boolean'))throw Error()
- if(confirm('用備份的 '+b.expenses.length+' 筆支出、'+b.shop.length+' 個品項、匯率與行前勾選取代目前紀錄？')){db={note:db.note,pack:db.pack,...b};checks=c;pics.clear();Object.entries(ph).forEach(([k,v])=>pics.set(k,v));idb('readwrite',s=>{s.clear();pics.forEach((v,k)=>s.put(v,k))}).catch(()=>notify('照片沒有存成功，請確認手機空間'));render();if(persist())notify('還原成功')}
+ if(confirm('用備份的 '+b.expenses.length+' 筆支出、'+b.shop.length+' 個品項、匯率與行前勾選取代目前紀錄？其他裝置也會一起換掉。')){{const seen=new Set();for(const x of [...b.expenses,...b.shop])if(!/^[\w-]{1,40}$/.test(x.id||'')||!Number.isFinite(x.at)||seen.has(x.id)){delete x.id;delete x.at}else seen.add(x.id)}db={note:db.note,pack:db.pack,...b};checks=c;tag(true);meta.up=[];meta.gone=[];pics.clear();Object.entries(ph).forEach(([k,v])=>pics.set(k,v));idb('readwrite',s=>{s.clear();pics.forEach((v,k)=>s.put(v,k))}).catch(()=>notify('照片沒有存成功，請確認手機空間'));render();if(persist())notify('還原成功')}
  }catch{notify('無法匯入，請選擇匯出的資料備份')}
 }
 document.addEventListener('click',async e=>{
@@ -433,7 +538,7 @@ document.addEventListener('input',e=>{
  estimate()
 })
 document.addEventListener('change',e=>{let el=e.target
- if(el.id==='snap'){snap(el.files[0]);return}
+ if(el.id==='snap'){snap(el.files[0]);el.value='';return}
  if(el.id==='pic'){pickPic(el.files[0]);return}
  if(el.id==='restore'){restore(el.files[0]);el.value='';return}
  if(el.name==='date'){const f=el.form.elements;if(!f.money.value)f.unit.value=+el.value===PRE?1:0;estimate();return}
@@ -444,7 +549,7 @@ document.addEventListener('change',e=>{let el=e.target
 })
 render(false)
 loadWeather()
-loadPics()
+loadPics().then(startSync)
 
 
 feedback=notify
@@ -458,8 +563,8 @@ applyUpdate=()=>{
  render(false)
  notify('已更新行程，記帳和採購清單都已保留')
 }
-dlg.addEventListener('close',()=>{applyUpdate();freshen()})
-document.addEventListener('focusout',()=>{setTimeout(applyUpdate,200);freshen()})
+dlg.addEventListener('close',()=>{applyUpdate();flush();freshen()})
+document.addEventListener('focusout',()=>{setTimeout(()=>{applyUpdate();flush()},200);freshen()})
 function setupCopy(){
  show('<h2>行程已啟用</h2><p>日後連網開啟就會自動檢查更新，不用再匯入檔案。</p><p>想用 iPhone 主畫面開啟，先複製啟用碼，再從 Safari 的分享選單點「加入主畫面」。第一次從主畫面打開若要求啟用，貼上剛才的代碼即可。</p><small>啟用碼可以開啟私人行程，請勿轉傳。</small><button class="primary" style="width:100%;margin-top:15px" id="copySecret">複製啟用碼</button><button class="next" data-close>查看行程</button>')
  document.getElementById('copySecret').onclick=async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(unlockCode);notify('已複製私人啟用碼')}catch{window.prompt('請長按複製啟用碼',unlockCode)}}
