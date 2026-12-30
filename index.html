@@ -45,7 +45,7 @@ const $one=s=>document.querySelector(s)
 let live=null,unlockCode='',updating=false,queued=null,stale=false
 // raise build with every page change: open pages reload when a higher one is published,
 // but never while something is being typed, and at most once every two minutes while caches catch up
-const build=18
+const build=19
 const busy=()=>document.querySelector('dialog[open],input:focus,select:focus,textarea:focus')
 function freshen(){if(stale)setTimeout(()=>{if(!stale||busy())return;try{if(Date.now()-sessionStorage.getItem('seoul27.reload')<12e4)return;sessionStorage.setItem('seoul27.reload',Date.now())}catch{return}location.reload()},1500)}
 async function checkPage(){
@@ -74,9 +74,13 @@ async function retrieve(){
 const statusLine=()=>new Date(live.stamp).toLocaleString('zh-TW',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
 function activateView(){
  document.body.classList.add('locked')
- $one('main').innerHTML=`<div class="unlock"><section class="hero"><div><div class="dayline">首爾旅行手帳</div><h1>Seoul Days</h1></div></section><section class="panel"><h2>開啟私人行程</h2><p>第一次使用，請掃描你的私人 QR Code，或在下方貼上啟用碼。這台裝置會記住行程。</p><form id="activate"><input type="password" id="secret" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="私人啟用碼" placeholder="貼上私人啟用碼" required><button class="primary">開啟行程</button></form><p id="message" role="status"></p><small>iPhone 可以先在 Safari 選「分享 → 加入主畫面」，再從主畫面開啟並貼上啟用碼。</small></section></div>`
+ $one('main').innerHTML=`<div class="unlock"><section class="hero"><div><div class="dayline">首爾旅行手帳</div><h1>Seoul Days</h1></div></section><section class="panel"><h2>開啟私人行程</h2><p>第一次使用，請掃描你的私人 QR Code，或在下方貼上啟用碼。這台裝置會記住行程。</p><form id="activate"><input type="password" id="secret" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="私人啟用碼" placeholder="貼上私人啟用碼" required><button class="primary">開啟行程</button></form><p id="message" role="status"></p><small>開啟後，iPhone 可以用 Safari 的「分享 → 加入主畫面」，之後點圖示就直接打開，不用再貼。</small></section></div>`
  $one('#activate').onsubmit=e=>{e.preventDefault();let code=$one('#secret').value.trim().split('#open=').pop();launch(code,true)}
 }
+// iPhone home-screen icons start with empty storage: without the manifest they open the page address,
+// so it carries the code there and the icon never asks for it
+const onHome=()=>!!window.navigator.standalone||matchMedia('(display-mode: standalone)').matches,carries='standalone' in navigator&&!onHome()
+const tail=()=>carries&&unlockCode?'#open='+unlockCode:''
 async function launch(code,first=false){
  if(!code)return
  let msg=$one('#message'),submit=$one('#activate button')
@@ -89,11 +93,12 @@ async function launch(code,first=false){
  try{plan=await unlock(raw,code)}catch{msg.textContent='無法開啟。請確認啟用碼完整，或重新掃描私人 QR Code。';submit.disabled=false;return}
  }
  unlockCode=code;live=plan
+ if(carries){document.querySelector('link[rel=manifest]')?.remove();history.replaceState(history.state,'',location.pathname+tail())}
  let stored=stash(keyName,code)&&stash(planName,raw)
  document.body.classList.remove('locked')
  boot(plan.trip)
  if(!stored)alert('瀏覽器未允許本機儲存。下次仍需要啟用碼。')
- if(first&&!window.navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)setupHint()
+ if(first&&!onHome())setupHint()
  syncNow(false)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(false)})
  window.addEventListener('online',()=>syncNow(false))
@@ -118,7 +123,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{upda
 const fragment=location.hash.startsWith('#open=')?location.hash.slice(6):''
 if(location.hash)history.replaceState(null,'',location.pathname)
 activateView()
-launch(fragment||getSaved(keyName),!!fragment)
+launch(fragment||getSaved(keyName),!!fragment&&fragment!==getSaved(keyName))
 
 
 function boot({days,dates,tasks,options,places,week,titles,notes,links,picks,routeChicken,second,where,tripDates,titlesMini,stats,wish=[]}){
@@ -622,7 +627,7 @@ document.addEventListener('click',async e=>{
  if(dlg.open)dlg.close()
  if(close!==undefined)return
  if(d!==undefined){go(+d);return}
- if(tab!==undefined){if(+tab===2)val='';if(+tab!==page)history.pushState({page:+tab},'');page=Number(tab);mode=0;search='';filter='全部';render()}
+ if(tab!==undefined){if(+tab===2)val='';if(+tab!==page)history.pushState({page:+tab},'',tail()||undefined);page=Number(tab);mode=0;search='';filter='全部';render()}
 })
 document.addEventListener('keydown',e=>{
  if(drag&&e.key==='Escape')dragEnd(false)
@@ -664,6 +669,7 @@ applyUpdate=()=>{
 dlg.addEventListener('close',()=>{applyUpdate();flush();freshen()})
 document.addEventListener('focusout',()=>{setTimeout(()=>{applyUpdate();flush()},200);freshen()})
 function setupCopy(){
+ if(carries){show('<h2>加到 iPhone 主畫面</h2><p>1. 主畫面已經有舊的 Seoul Days 圖示，先刪掉。資料都有同步，不會不見。</p><p>2. 按 Safari 的「分享」，選「加入主畫面」，再按「加入」。</p><p>3. 之後從主畫面點 Seoul Days 就直接打開，不用再貼啟用碼。</p><small>這個網址已經帶著啟用碼，不要傳給別人。</small><button class="primary" style="width:100%;margin-top:15px" data-close>知道了</button>');return}
  show('<h2>行程已啟用</h2><p>日後連網開啟就會自動檢查更新，不用再匯入檔案。</p><p>想用 iPhone 主畫面開啟，先複製啟用碼，再從 Safari 的分享選單點「加入主畫面」。第一次從主畫面打開若要求啟用，貼上剛才的代碼即可。</p><small>啟用碼可以開啟私人行程，請勿轉傳。</small><button class="primary" style="width:100%;margin-top:15px" id="copySecret">複製啟用碼</button><button class="next" data-close>查看行程</button>')
  document.getElementById('copySecret').onclick=async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(unlockCode);notify('已複製私人啟用碼')}catch{window.prompt('請長按複製啟用碼',unlockCode)}}
 }
